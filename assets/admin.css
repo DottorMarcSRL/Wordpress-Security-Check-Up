@@ -1,0 +1,28 @@
+.dmsc .dmsc-run { margin: 20px 0; }
+.dmsc .dmsc-progress { margin-top: 12px; display: flex; align-items: center; gap: 10px; }
+.dmsc .dmsc-progress progress { width: 320px; max-width: 100%; }
+.dmsc .dmsc-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.dmsc .dmsc-summary li { margin: 0; padding: 6px 12px; border-radius: 4px; background: #f0f0f1; }
+.dmsc .dmsc-findings { display: grid; gap: 10px; max-width: 980px; }
+.dmsc .dmsc-finding { background: #fff; border: 1px solid #dcdcde; border-left-width: 4px; padding: 10px 14px; }
+.dmsc .dmsc-finding p { margin: 6px 0; }
+.dmsc .dmsc-finding details { margin-top: 6px; }
+.dmsc .dmsc-finding ul { margin: 6px 0 0 18px; list-style: disc; }
+.dmsc .dmsc-badge-sev { display: inline-block; min-width: 64px; text-align: center; font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; color: #fff; background: #646970; }
+.dmsc .dmsc-sev-critical { border-left-color: #8a1f11; }
+.dmsc .dmsc-sev-critical .dmsc-badge-sev, .dmsc li.dmsc-sev-critical { background: #8a1f11; color: #fff; }
+.dmsc .dmsc-sev-high { border-left-color: #d63638; }
+.dmsc .dmsc-sev-high .dmsc-badge-sev, .dmsc li.dmsc-sev-high { background: #d63638; color: #fff; }
+.dmsc .dmsc-sev-medium { border-left-color: #dba617; }
+.dmsc .dmsc-sev-medium .dmsc-badge-sev, .dmsc li.dmsc-sev-medium { background: #dba617; color: #1d2327; }
+.dmsc .dmsc-sev-low { border-left-color: #72aee6; }
+.dmsc .dmsc-sev-low .dmsc-badge-sev, .dmsc li.dmsc-sev-low { background: #72aee6; color: #1d2327; }
+.dmsc .dmsc-sev-info { border-left-color: #8c8f94; }
+.dmsc .dmsc-sev-unknown { border-left-color: #8c8f94; border-left-style: dashed; }
+.dmsc .dmsc-sev-unknown .dmsc-badge-sev { background: #fff; color: #50575e; border: 1px dashed #8c8f94; }
+.dmsc .dmsc-sev-ok { border-left-color: #00a32a; }
+.dmsc .dmsc-sev-ok .dmsc-badge-sev, .dmsc li.dmsc-sev-ok { background: #00a32a; color: #fff; }
+.dmsc .dmsc-fix { color: #1d2327; }
+.dmsc .dmsc-table { max-width: 980px; margin-top: 12px; }
+.dmsc .dmsc-table th { width: 220px; }
+.dmsc .dmsc-box { max-width: 980px; margin-top: 28px; padding: 4px 16px; background: #f6f7f7; border: 1px solid #dcdcde; }

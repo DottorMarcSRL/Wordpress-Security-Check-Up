@@ -1,0 +1,80 @@
+=== Security Checkup by Dottor Marc ===
+Contributors: dottormarc
+Tags: security, malware, checksum, hardening, audit
+Requires at least: 6.2
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Finds the risks that matter: modified core and plugin files, risky users and roles, weak login surface, backups and logs anyone can download.
+
+== Description ==
+
+Security Checkup looks at your site the way an attacker would, and tells you what to fix first. It only reads: nothing on the site is changed.
+
+**Integrity**
+
+* WordPress core files against the official wordpress.org checksums. A modified core file is not a risk: it is a site that has already been compromised.
+* Plugins hosted on wordpress.org against their official checksums, and PHP files that are not part of the plugin.
+* Unknown PHP files inside wp-admin, wp-includes and the site root.
+* PHP versions that no longer receive security fixes, outdated WordPress, plugins and themes, automatic updates.
+
+**Who can do what**
+
+* Roles compared with the capabilities WordPress gives them, not with themselves: plugins add capabilities on activation and leave them behind when deactivated.
+* Capabilities written straight into single users, which survive a change of role.
+* Roles left by plugins that were removed long ago.
+* Administrators created recently, an administrator called "admin", no two-factor authentication.
+
+**Authentication surface**
+
+* XML-RPC and system.multicall (hundreds of passwords in one request).
+* Usernames readable through the REST API or ?author=N.
+* Application passwords, limits on login attempts, debug output, the file editor.
+* wp-config.php permissions, HTTPS, secret keys missing or repeated.
+
+**Files that should not be served**
+
+Checked by actually downloading them as an anonymous visitor, not by reading the configuration:
+
+* .bak, .old, ~ copies of files (a copy of a PHP file is sent as source code);
+* .log files such as debug.log;
+* .sql dumps and large archives;
+* copies of wp-config.php, .git, .env;
+* readme.html, license.txt and directory listings.
+
+A backup copy inside a wordpress.org plugin that is identical to the published file is not reported: that code is public anyway.
+
+**Dottor Box**
+
+Some risks can only be seen from outside the site, and some vulnerabilities are known before they are public. [Dottor Box](https://dottorbox.it/) checks sites from outside every week. If you use it, you can let its scanner read this site's inventory (see "External services") and show a "Site protected by Dottor Marc" badge. Both are off by default and the plugin works fully without them.
+
+== External services ==
+
+This plugin connects to:
+
+* **WordPress.org checksums** – `api.wordpress.org/core/checksums/` and `downloads.wordpress.org/plugin-checksums/`, when you run a checkup, to download the official checksums of your WordPress version and of your plugins. Only the WordPress version, locale, plugin slugs and versions are sent, as part of the URL. [Terms](https://wordpress.org/about/privacy/).
+* **Your own site** – during a checkup the site sends requests to itself to check which files and endpoints an anonymous visitor can reach.
+
+**Dottor Box (optional, off by default).** The plugin never contacts Dottor Box. If you turn on "Verification by Dottor Box", the site answers requests from the Dottor Box scanner that are signed with its private key for this site address; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes, a one-way fingerprint of the secret keys (to spot the same keys on live and staging sites) and the list of findings of the last checkup. It never contains user names, e-mail addresses, passwords or content. Service provided by Dottor Marc S.r.l.: [privacy policy](https://www.dottormarc.it/privacy-policy/).
+
+== Frequently Asked Questions ==
+
+= Does the checkup change anything on my site? =
+
+No. It reads files, settings and users and sends requests to the site itself. To fix what it finds you decide what to do.
+
+= Why is a check "not verifiable"? =
+
+Some checks need the site to send requests to itself, and some hosts block them. A check that cannot run is never shown as passed.
+
+= Will it slow down my site? =
+
+No. The checkup runs only when you start it, one step at a time, from Tools > Security Checkup.
+
+== Changelog ==
+
+= 0.1.0 =
+* First version.
