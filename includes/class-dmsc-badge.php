@@ -33,8 +33,7 @@ class DMSC_Badge {
 		if ( ! DMSC_Plugin::setting( 'badge' ) || ! self::available() ) {
 			return;
 		}
-		$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
-		$url  = add_query_arg( 'sito', rawurlencode( $host ), 'https://dottorbox.it/verifica/' );
+		$url = 'https://my.dottorbox.it/';
 		printf(
 			'<div class="dmsc-badge" style="%1$s"><a href="%2$s" target="_blank" rel="noopener" style="%3$s">%4$s</a></div>',
 			esc_attr( 'text-align:center;font-size:12px;line-height:1.5;padding:8px 0;' ),

@@ -515,7 +515,7 @@ class DMSC_Plugin {
 			disabled( $available, false, false )
 		);
 		echo esc_html__( 'Show "Site protected by Dottor Marc" in the site footer', 'security-checkup-by-dottor-marc' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to a page where visitors can check that the protection is real.', 'security-checkup-by-dottor-marc' ) . '</p></td></tr>';
+		echo '<p class="description">' . esc_html__( 'Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to Dottor Box (my.dottorbox.it).', 'security-checkup-by-dottor-marc' ) . '</p></td></tr>';
 
 		echo '</tbody></table>';
 		submit_button();

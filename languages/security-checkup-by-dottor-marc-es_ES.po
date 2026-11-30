@@ -2,10 +2,10 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Security Checkup by Dottor Marc 1.0.1\n"
+"Project-Id-Version: Security Checkup by Dottor Marc 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security-checkup-by-dottor-marc\n"
-"POT-Creation-Date: 2026-11-30 15:05+0000\n"
-"PO-Revision-Date: 2026-11-30 15:05+0000\n"
+"POT-Creation-Date: 2026-11-30 15:09+0000\n"
+"PO-Revision-Date: 2026-11-30 15:09+0000\n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -209,7 +209,7 @@ msgstr "WordPress las sustituye por valores aleatorios guardados en la base de d
 msgid "Generate new keys at https://api.wordpress.org/secret-key/1.1/salt/ and paste them into wp-config.php (everyone will be logged out). Use different keys on staging and live sites."
 msgstr "Genera claves nuevas en https://api.wordpress.org/secret-key/1.1/salt/ y pégalas en wp-config.php (se cerrará la sesión de todos). Usa claves distintas en el sitio de pruebas y en el de producción."
 
-#: includes/class-dmsc-badge.php:43
+#: includes/class-dmsc-badge.php:42
 msgid "Site protected by Dottor Marc"
 msgstr "Sitio protegido por Dottor Marc"
 
@@ -654,8 +654,8 @@ msgid "Show \"Site protected by Dottor Marc\" in the site footer"
 msgstr "Mostrar «Sitio protegido por Dottor Marc» en el pie de página del sitio"
 
 #: includes/class-dmsc-plugin.php:518
-msgid "Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to a page where visitors can check that the protection is real."
-msgstr "Disponible solo mientras Dottor Box verifica el sitio (una verificación en los últimos 30 días). El distintivo enlaza a una página donde los visitantes pueden comprobar que la protección es real."
+msgid "Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to Dottor Box (my.dottorbox.it)."
+msgstr "Disponible solo mientras Dottor Box verifica el sitio (una verificación en los últimos 30 días). El distintivo enlaza a Dottor Box (my.dottorbox.it)."
 
 #: includes/class-dmsc-plugin.php:402
 msgid "%d item"
