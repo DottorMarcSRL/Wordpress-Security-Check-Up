@@ -1,6 +1,6 @@
 === Security Checkup by Dottor Marc ===
 Contributors: dottormarc
-Tags: security, malware, checksum, hardening, audit
+Tags: security, integrity, checksum, hardening, audit
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
