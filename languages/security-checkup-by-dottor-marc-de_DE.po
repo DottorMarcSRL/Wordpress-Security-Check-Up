@@ -1,0 +1,810 @@
+# Copyright (C) Dottor Marc
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Security Checkup by Dottor Marc 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security-checkup-by-dottor-marc\n"
+"POT-Creation-Date: 2026-11-30 14:45+0000\n"
+"PO-Revision-Date: 2026-11-30 14:45+0000\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: security-checkup-by-dottor-marc\n"
+
+#. Plugin Name of the plugin
+msgid "Security Checkup by Dottor Marc"
+msgstr "Security Checkup by Dottor Marc"
+
+#. Description of the plugin
+msgid "Finds the main security risks of this WordPress site: modified core and plugin files, risky users and roles, authentication weak spots and files that should not be served."
+msgstr "Findet die wichtigsten Sicherheitsrisiken dieser WordPress-Website: veränderte Core- und Plugin-Dateien, riskante Benutzer und Rollen, Schwachstellen bei der Anmeldung und Dateien, die nicht abrufbar sein sollten."
+
+#: includes/class-dmsc-auth.php:65
+msgid "XML-RPC not verifiable"
+msgstr "XML-RPC nicht prüfbar"
+
+#: includes/class-dmsc-auth.php:78
+msgid "XML-RPC is not reachable"
+msgstr "XML-RPC ist nicht erreichbar"
+
+#: includes/class-dmsc-auth.php:88
+msgid "XML-RPC is active, with system.multicall"
+msgstr "XML-RPC ist aktiv, mit system.multicall"
+
+#: includes/class-dmsc-auth.php:89
+msgid "XML-RPC is active"
+msgstr "XML-RPC ist aktiv"
+
+#: includes/class-dmsc-auth.php:91
+msgid "system.multicall lets an attacker try hundreds of passwords in a single request, which also slips past many login limits."
+msgstr "Mit system.multicall kann ein Angreifer Hunderte Passwörter in einer einzigen Anfrage ausprobieren und umgeht dabei auch viele Login-Sperren."
+
+#: includes/class-dmsc-auth.php:92
+msgid "XML-RPC is an old remote access interface, rarely needed today (the Jetpack plugin and some mobile apps still use it)."
+msgstr "XML-RPC ist eine alte Schnittstelle für den Fernzugriff, die heute selten gebraucht wird (das Plugin Jetpack und einige Mobil-Apps nutzen sie noch)."
+
+#: includes/class-dmsc-auth.php:93
+msgid "If nothing uses it, block xmlrpc.php on the web server or disable it with a security plugin."
+msgstr "Wenn nichts es nutzt, sperre xmlrpc.php auf dem Webserver oder deaktiviere es mit einem Sicherheits-Plugin."
+
+#: includes/class-dmsc-auth.php:105
+msgid "User enumeration not verifiable"
+msgstr "Benutzer-Enumeration nicht prüfbar"
+
+#: includes/class-dmsc-auth.php:115
+msgid "/wp-json/wp/v2/users lists %d users with their login slug"
+msgstr "/wp-json/wp/v2/users listet %d Benutzer mit ihrem Login-Namen auf"
+
+#: includes/class-dmsc-auth.php:132
+msgid "?author=N redirects to the author page, which contains the username"
+msgstr "?author=N leitet auf die Autorenseite weiter, die den Benutzernamen enthält"
+
+#: includes/class-dmsc-auth.php:137
+msgid "Usernames are not exposed"
+msgstr "Benutzernamen sind nicht einsehbar"
+
+#: includes/class-dmsc-auth.php:144
+msgid "Usernames can be read by anyone"
+msgstr "Jeder kann die Benutzernamen auslesen"
+
+#: includes/class-dmsc-auth.php:145
+msgid "A brute-force attack that knows the usernames only has to guess the passwords."
+msgstr "Ein Brute-Force-Angriff, der die Benutzernamen kennt, muss nur noch die Passwörter erraten."
+
+#: includes/class-dmsc-auth.php:146
+msgid "Restrict the users endpoint of the REST API to logged-in users and block ?author= requests (most security plugins do both)."
+msgstr "Beschränke den Benutzer-Endpunkt der REST-API auf angemeldete Benutzer und sperre ?author=-Anfragen (die meisten Sicherheits-Plugins tun beides)."
+
+#: includes/class-dmsc-auth.php:159
+msgid "Application passwords are disabled"
+msgstr "Anwendungspasswörter sind deaktiviert"
+
+#: includes/class-dmsc-auth.php:174
+msgid "Application passwords in use"
+msgstr "Anwendungspasswörter in Verwendung"
+
+#: includes/class-dmsc-auth.php:175
+msgid "Application passwords are enabled but nobody uses them"
+msgstr "Anwendungspasswörter sind aktiviert, aber niemand nutzt sie"
+
+#: includes/class-dmsc-auth.php:176
+msgid "An application password gives access to the REST API and XML-RPC and is not covered by two-factor authentication."
+msgstr "Ein Anwendungspasswort gewährt Zugriff auf die REST-API und XML-RPC und wird nicht durch die Zwei-Faktor-Authentifizierung geschützt."
+
+#: includes/class-dmsc-auth.php:178
+msgid "Revoke the ones that are no longer used (Users > Profile)."
+msgstr "Widerrufe die nicht mehr genutzten (Benutzer > Profil)."
+
+#: includes/class-dmsc-auth.php:179
+msgid "If no integration needs them, disable them (filter wp_is_application_passwords_available or a security plugin)."
+msgstr "Wenn keine Integration sie braucht, deaktiviere sie (Filter wp_is_application_passwords_available oder ein Sicherheits-Plugin)."
+
+#: includes/class-dmsc-auth.php:196
+msgid "A plugin limits login attempts"
+msgstr "Ein Plugin begrenzt die Anmeldeversuche"
+
+#: includes/class-dmsc-auth.php:204
+msgid "No limit on login attempts found"
+msgstr "Keine Begrenzung der Anmeldeversuche gefunden"
+
+#: includes/class-dmsc-auth.php:205
+msgid "WordPress accepts unlimited password attempts. The limit may exist at server level (firewall, host), which a plugin cannot see."
+msgstr "WordPress akzeptiert unbegrenzt viele Passwortversuche. Eine Begrenzung kann auf Serverebene bestehen (Firewall, Hoster), die ein Plugin nicht sieht."
+
+#: includes/class-dmsc-auth.php:206
+msgid "Ask your host, or install a plugin that limits login attempts."
+msgstr "Frage deinen Hoster oder installiere ein Plugin, das die Anmeldeversuche begrenzt."
+
+#: includes/class-dmsc-auth.php:226
+msgid "wp-config.php can be modified by any user of the server"
+msgstr "wp-config.php kann von jedem Benutzer des Servers geändert werden"
+
+#: includes/class-dmsc-auth.php:229
+msgid "Permissions %s. On shared hosting, other accounts on the same server can change the database credentials or add code."
+msgstr "Berechtigungen %s. Beim Shared Hosting können andere Konten auf demselben Server die Datenbank-Zugangsdaten ändern oder Code einfügen."
+
+#: includes/class-dmsc-auth.php:232
+msgid "Set the permissions to 0640 or 0600."
+msgstr "Setze die Berechtigungen auf 0640 oder 0600."
+
+#: includes/class-dmsc-auth.php:239
+msgid "wp-config.php can be read by any user of the server"
+msgstr "wp-config.php kann von jedem Benutzer des Servers gelesen werden"
+
+#: includes/class-dmsc-auth.php:242
+msgid "Permissions %s. It matters on shared hosting, where other accounts on the same server could read the database password. It does not protect against the web: the web server owns the file anyway."
+msgstr "Berechtigungen %s. Das ist beim Shared Hosting wichtig, wo andere Konten auf demselben Server das Datenbank-Passwort lesen könnten. Gegen Zugriffe aus dem Web schützt es nicht: Der Webserver ist ohnehin Eigentümer der Datei."
+
+#: includes/class-dmsc-auth.php:245
+msgid "Set the permissions to 0640 or 0600 if the host allows it."
+msgstr "Setze die Berechtigungen auf 0640 oder 0600, wenn der Hoster es erlaubt."
+
+#: includes/class-dmsc-auth.php:255
+msgid "PHP errors are shown to visitors"
+msgstr "PHP-Fehler werden Besuchern angezeigt"
+
+#: includes/class-dmsc-auth.php:256
+msgid "WP_DEBUG is on and errors are displayed: they reveal file paths, queries and plugin internals."
+msgstr "WP_DEBUG ist aktiv und Fehler werden angezeigt: Sie verraten Dateipfade, Abfragen und Interna der Plugins."
+
+#: includes/class-dmsc-auth.php:257
+msgid "Set WP_DEBUG to false on the live site, or at least WP_DEBUG_DISPLAY to false."
+msgstr "Setze WP_DEBUG auf der Live-Website auf false, oder zumindest WP_DEBUG_DISPLAY auf false."
+
+#: includes/class-dmsc-auth.php:266
+msgid "Plugins and themes can be edited from the dashboard"
+msgstr "Plugins und Themes können im Dashboard bearbeitet werden"
+
+#: includes/class-dmsc-auth.php:267
+msgid "Whoever gets an administrator session can write PHP code into the site in two clicks."
+msgstr "Wer eine Administrator-Sitzung erlangt, kann mit zwei Klicks PHP-Code in die Website schreiben."
+
+#: includes/class-dmsc-auth.php:268
+msgid "Add define( 'DISALLOW_FILE_EDIT', true ); to wp-config.php."
+msgstr "Füge define( 'DISALLOW_FILE_EDIT', true ); in wp-config.php ein."
+
+#: includes/class-dmsc-auth.php:286
+msgid "The site does not use HTTPS"
+msgstr "Die Website verwendet kein HTTPS"
+
+#: includes/class-dmsc-auth.php:287
+msgid "Passwords and login cookies travel in clear text, and session cookies cannot be marked as secure."
+msgstr "Passwörter und Anmelde-Cookies werden im Klartext übertragen, und Sitzungs-Cookies können nicht als sicher markiert werden."
+
+#: includes/class-dmsc-auth.php:288
+msgid "Enable a certificate (free with most hosts) and change the site address to https:// in Settings > General."
+msgstr "Aktiviere ein Zertifikat (bei den meisten Hostern kostenlos) und ändere die Website-Adresse unter Einstellungen > Allgemein auf https://."
+
+#: includes/class-dmsc-auth.php:298
+msgid "The dashboard is not forced to HTTPS"
+msgstr "Das Dashboard wird nicht auf HTTPS erzwungen"
+
+#: includes/class-dmsc-auth.php:299
+msgid "The login cookie may be sent over plain HTTP."
+msgstr "Das Anmelde-Cookie kann über unverschlüsseltes HTTP gesendet werden."
+
+#: includes/class-dmsc-auth.php:300
+msgid "Add define( 'FORCE_SSL_ADMIN', true ); to wp-config.php."
+msgstr "Füge define( 'FORCE_SSL_ADMIN', true ); in wp-config.php ein."
+
+#: includes/class-dmsc-auth.php:304
+msgid "Site and dashboard use HTTPS"
+msgstr "Website und Dashboard verwenden HTTPS"
+
+#: includes/class-dmsc-auth.php:331
+msgid "Secret keys are set and unique"
+msgstr "Die geheimen Schlüssel sind gesetzt und eindeutig"
+
+#: includes/class-dmsc-auth.php:338
+msgid "Secret keys missing, default, short or repeated"
+msgstr "Geheime Schlüssel fehlen, sind Standardwerte, zu kurz oder doppelt"
+
+#: includes/class-dmsc-auth.php:339
+msgid "WordPress replaces them with random values stored in the database, so the site is not open; but whoever reads the database also gets the keys that sign login cookies."
+msgstr "WordPress ersetzt sie durch zufällige Werte in der Datenbank, die Website ist also nicht offen; aber wer die Datenbank liest, erhält auch die Schlüssel, mit denen die Anmelde-Cookies signiert werden."
+
+#: includes/class-dmsc-auth.php:340
+msgid "Generate new keys at https://api.wordpress.org/secret-key/1.1/salt/ and paste them into wp-config.php (everyone will be logged out). Use different keys on staging and live sites."
+msgstr "Erzeuge neue Schlüssel unter https://api.wordpress.org/secret-key/1.1/salt/ und füge sie in wp-config.php ein (alle werden abgemeldet). Verwende auf Staging- und Live-Website unterschiedliche Schlüssel."
+
+#: includes/class-dmsc-badge.php:43
+msgid "Site protected by Dottor Marc"
+msgstr "Website geschützt von Dottor Marc"
+
+#: includes/class-dmsc-files.php:44
+msgid "Exposed files not verifiable"
+msgstr "Offen liegende Dateien nicht prüfbar"
+
+#: includes/class-dmsc-files.php:68
+msgid "readme.html or license.txt are served"
+msgstr "readme.html oder license.txt sind abrufbar"
+
+#: includes/class-dmsc-files.php:69
+msgid "They tell anyone that the site runs WordPress and help guess its version."
+msgstr "Sie verraten jedem, dass die Website mit WordPress läuft, und helfen, die Version zu erraten."
+
+#: includes/class-dmsc-files.php:70
+msgid "Delete them (they come back with each update) or block them on the web server."
+msgstr "Lösche sie (sie kommen mit jedem Update zurück) oder sperre sie auf dem Webserver."
+
+#: includes/class-dmsc-files.php:86
+msgid "Configuration or source control files are served to anyone"
+msgstr "Konfigurations- oder Versionskontrolldateien sind für jeden abrufbar"
+
+#: includes/class-dmsc-files.php:87
+msgid "A copy of wp-config.php gives the database password; a .git folder gives the whole source code and its history; .env usually contains passwords and API keys."
+msgstr "Eine Kopie von wp-config.php verrät das Datenbank-Passwort; ein .git-Ordner den gesamten Quellcode samt Historie; .env enthält meist Passwörter und API-Schlüssel."
+
+#: includes/class-dmsc-files.php:88
+msgid "Remove them from the web root now, then change every password they contain."
+msgstr "Entferne sie sofort aus dem Web-Verzeichnis und ändere danach alle Passwörter, die sie enthalten."
+
+#: includes/class-dmsc-files.php:126
+msgid "Folder contents are listed to anyone"
+msgstr "Ordnerinhalte werden jedem aufgelistet"
+
+#: includes/class-dmsc-files.php:127
+msgid "Anyone can browse these folders and find backups, logs and files that were never meant to be linked."
+msgstr "Jeder kann diese Ordner durchsuchen und Backups, Logs und Dateien finden, die nie verlinkt werden sollten."
+
+#: includes/class-dmsc-files.php:128
+msgid "Disable directory listing on the web server (Options -Indexes on Apache)."
+msgstr "Deaktiviere die Verzeichnisauflistung auf dem Webserver (Options -Indexes bei Apache)."
+
+#: includes/class-dmsc-files.php:167
+msgid "Backup copies of files are downloadable"
+msgstr "Sicherungskopien von Dateien sind abrufbar"
+
+#: includes/class-dmsc-files.php:168
+msgid "A .bak, .old or ~ copy of a PHP file is not executed: the web server sends its source code, with whatever it contains (passwords, keys, logic of custom code)."
+msgstr "Eine .bak-, .old- oder ~-Kopie einer PHP-Datei wird nicht ausgeführt: Der Webserver liefert ihren Quellcode aus, mit allem, was er enthält (Passwörter, Schlüssel, Logik von eigenem Code)."
+
+#: includes/class-dmsc-files.php:172
+msgid "Log files are downloadable"
+msgstr "Logdateien sind abrufbar"
+
+#: includes/class-dmsc-files.php:173
+msgid "Logs such as debug.log contain file paths, SQL queries, sometimes personal data and the payloads of past attacks."
+msgstr "Logs wie debug.log enthalten Dateipfade, SQL-Abfragen, manchmal personenbezogene Daten und die Payloads früherer Angriffe."
+
+#: includes/class-dmsc-files.php:177
+msgid "Archives or database dumps are downloadable"
+msgstr "Archive oder Datenbank-Dumps sind abrufbar"
+
+#: includes/class-dmsc-files.php:178
+msgid "A .zip or .sql file left in the web root is often a full backup: the whole database, users and password hashes included."
+msgstr "Eine im Web-Verzeichnis liegende .zip- oder .sql-Datei ist oft ein vollständiges Backup: die ganze Datenbank, einschließlich Benutzern und Passwort-Hashes."
+
+#: includes/class-dmsc-files.php:192
+msgid "Total downloadable: %s."
+msgstr "Insgesamt abrufbar: %s."
+
+#: includes/class-dmsc-files.php:195
+msgid "Delete them or move them outside the web root. Changing permissions does not help: the web server owns the files."
+msgstr "Lösche sie oder verschiebe sie aus dem Web-Verzeichnis. Berechtigungen zu ändern hilft nicht: Der Webserver ist Eigentümer der Dateien."
+
+#: includes/class-dmsc-files.php:204
+msgid "Backup copies identical to public plugin files"
+msgstr "Sicherungskopien identisch mit öffentlichen Plugin-Dateien"
+
+#: includes/class-dmsc-files.php:205
+msgid "Their content is already published on wordpress.org, so they reveal nothing. They can be deleted anyway."
+msgstr "Ihr Inhalt ist bereits auf wordpress.org veröffentlicht, sie verraten also nichts. Sie können trotzdem gelöscht werden."
+
+#: includes/class-dmsc-files.php:217
+msgid "Checked %1$d of %2$d suspicious files"
+msgstr "%1$d von %2$d verdächtigen Dateien geprüft"
+
+#: includes/class-dmsc-files.php:221
+msgid "The rest were not requested to keep the check light. Run it again after cleaning up."
+msgstr "Die übrigen wurden nicht abgefragt, um die Prüfung leicht zu halten. Wiederhole sie nach dem Aufräumen."
+
+#: includes/class-dmsc-files.php:225
+msgid "No backup, log or archive is served"
+msgstr "Kein Backup, Log oder Archiv ist abrufbar"
+
+#: includes/class-dmsc-http.php:96
+msgid "The site cannot send requests to itself (the host or a firewall blocks them), so this check cannot run from here. It is not a pass: it has to be verified from outside."
+msgstr "Die Website kann keine Anfragen an sich selbst senden (Hoster oder Firewall blockieren sie), daher kann diese Prüfung von hier aus nicht laufen. Das ist kein Bestehen: Es muss von außen geprüft werden."
+
+#: includes/class-dmsc-integrity.php:54
+msgid "Core integrity not verifiable"
+msgstr "Integrität des Cores nicht prüfbar"
+
+#: includes/class-dmsc-integrity.php:55
+msgid "The official checksums could not be downloaded from wordpress.org (the site may not reach the internet, or this version is not an official release)."
+msgstr "Die offiziellen Prüfsummen konnten nicht von wordpress.org geladen werden (die Website erreicht womöglich das Internet nicht, oder diese Version ist keine offizielle Veröffentlichung)."
+
+#: includes/class-dmsc-integrity.php:77
+msgid "WordPress core files have been modified"
+msgstr "WordPress-Core-Dateien wurden verändert"
+
+#: includes/class-dmsc-integrity.php:78
+msgid "These files differ from the official release. Core files are never edited by legitimate plugins: this usually means the site has already been compromised."
+msgstr "Diese Dateien weichen von der offiziellen Version ab. Seriöse Plugins verändern niemals Core-Dateien: Meist bedeutet das, dass die Website bereits kompromittiert wurde."
+
+#: includes/class-dmsc-integrity.php:79
+msgid "Treat the site as compromised: reinstall WordPress from Dashboard > Updates (\"Re-install\"), change all passwords and look for the entry point."
+msgstr "Behandle die Website als kompromittiert: Installiere WordPress unter Dashboard > Aktualisierungen neu („Erneut installieren“), ändere alle Passwörter und suche den Einstiegspunkt."
+
+#: includes/class-dmsc-integrity.php:100
+msgid "Unknown PHP files inside wp-admin or wp-includes"
+msgstr "Unbekannte PHP-Dateien in wp-admin oder wp-includes"
+
+#: includes/class-dmsc-integrity.php:101
+msgid "WordPress never puts these files there and no plugin should. Hiding a backdoor among core files is a common technique."
+msgstr "WordPress legt diese Dateien nie dort ab, und kein Plugin sollte es tun. Eine Hintertür zwischen den Core-Dateien zu verstecken ist eine verbreitete Technik."
+
+#: includes/class-dmsc-integrity.php:102
+msgid "Check each file: if you do not know where it comes from, consider the site compromised."
+msgstr "Prüfe jede Datei: Wenn du nicht weißt, woher sie stammt, betrachte die Website als kompromittiert."
+
+#: includes/class-dmsc-integrity.php:121
+msgid "PHP files in the site root that are not part of WordPress"
+msgstr "PHP-Dateien im Hauptverzeichnis, die nicht zu WordPress gehören"
+
+#: includes/class-dmsc-integrity.php:122
+msgid "They may be legitimate (hosting tools, verification files) but they are also where uploaded web shells usually end up."
+msgstr "Sie können legitim sein (Hoster-Werkzeuge, Verifizierungsdateien), aber dort landen meist auch hochgeladene Web-Shells."
+
+#: includes/class-dmsc-integrity.php:123
+msgid "Make sure you know what each file is for and remove the ones nobody uses."
+msgstr "Stelle sicher, dass du weißt, wozu jede Datei dient, und entferne die, die niemand nutzt."
+
+#: includes/class-dmsc-integrity.php:135
+msgid "WordPress %s core files match the official release"
+msgstr "Die Core-Dateien von WordPress %s stimmen mit der offiziellen Version überein"
+
+#: includes/class-dmsc-integrity.php:169
+msgid "%1$s %2$s: integrity not verifiable"
+msgstr "%1$s %2$s: Integrität nicht prüfbar"
+
+#: includes/class-dmsc-integrity.php:173
+msgid "No official checksums for this plugin and version: it is not hosted on wordpress.org (premium or custom plugin) or this version is not published there."
+msgstr "Keine offiziellen Prüfsummen für dieses Plugin und diese Version: Es liegt nicht auf wordpress.org (Premium- oder Eigenentwicklung) oder diese Version ist dort nicht veröffentlicht."
+
+#: includes/class-dmsc-integrity.php:201
+msgid "%1$s %2$s: files differ from wordpress.org"
+msgstr "%1$s %2$s: Dateien weichen von wordpress.org ab"
+
+#: includes/class-dmsc-integrity.php:205
+msgid "These files are not the ones published on wordpress.org for this version. Unless someone edited the plugin on purpose, the site has been compromised."
+msgstr "Diese Dateien sind nicht die auf wordpress.org für diese Version veröffentlichten. Sofern niemand das Plugin absichtlich geändert hat, wurde die Website kompromittiert."
+
+#: includes/class-dmsc-integrity.php:206
+msgid "Delete the plugin folder and reinstall it from wordpress.org, then investigate how the files were changed."
+msgstr "Lösche den Plugin-Ordner und installiere das Plugin neu von wordpress.org; untersuche danach, wie die Dateien verändert wurden."
+
+#: includes/class-dmsc-integrity.php:217
+msgid "%1$s %2$s: PHP files that are not part of the plugin"
+msgstr "%1$s %2$s: PHP-Dateien, die nicht zum Plugin gehören"
+
+#: includes/class-dmsc-integrity.php:221
+msgid "The official package of this version does not contain these files."
+msgstr "Das offizielle Paket dieser Version enthält diese Dateien nicht."
+
+#: includes/class-dmsc-integrity.php:222
+msgid "Check where they come from; reinstalling the plugin from wordpress.org removes them."
+msgstr "Prüfe, woher sie stammen; eine Neuinstallation des Plugins von wordpress.org entfernt sie."
+
+#: includes/class-dmsc-integrity.php:247
+msgid "PHP %1$s no longer receives security fixes (since %2$s)"
+msgstr "PHP %1$s erhält keine Sicherheitsupdates mehr (seit %2$s)"
+
+#: includes/class-dmsc-integrity.php:251
+msgid "Vulnerabilities found in this PHP version are not fixed any more."
+msgstr "In dieser PHP-Version gefundene Sicherheitslücken werden nicht mehr behoben."
+
+#: includes/class-dmsc-integrity.php:252
+msgid "Ask your host to move the site to a supported PHP version, after testing it on a staging copy."
+msgstr "Bitte deinen Hoster, die Website auf eine unterstützte PHP-Version umzustellen, nachdem du sie auf einer Staging-Kopie getestet hast."
+
+#: includes/class-dmsc-integrity.php:261
+msgid "PHP %1$s stops receiving security fixes on %2$s"
+msgstr "PHP %1$s erhält ab %2$s keine Sicherheitsupdates mehr"
+
+#: includes/class-dmsc-integrity.php:266
+msgid "Plan the upgrade with your host."
+msgstr "Plane das Upgrade mit deinem Hoster."
+
+#: includes/class-dmsc-integrity.php:279
+msgid "WordPress %1$s is not the latest version (%2$s)"
+msgstr "WordPress %1$s ist nicht die neueste Version (%2$s)"
+
+#: includes/class-dmsc-integrity.php:283
+msgid "Minor releases (for example 6.5.1 to 6.5.2) are mostly security fixes and should be installed as soon as they come out."
+msgstr "Unterversionen (zum Beispiel von 6.5.1 auf 6.5.2) sind überwiegend Sicherheitskorrekturen und sollten sofort nach Erscheinen installiert werden."
+
+#: includes/class-dmsc-integrity.php:284
+msgid "Update from Dashboard > Updates."
+msgstr "Aktualisiere unter Dashboard > Aktualisierungen."
+
+#: includes/class-dmsc-integrity.php:291
+msgid "inactive"
+msgstr "inaktiv"
+
+#: includes/class-dmsc-integrity.php:304
+msgid "Plugins or themes with an update available"
+msgstr "Plugins oder Themes mit verfügbarer Aktualisierung"
+
+#: includes/class-dmsc-integrity.php:305
+msgid "Most attacks on WordPress sites use vulnerabilities in plugins that have already been fixed. Inactive plugins count too: their files are still reachable."
+msgstr "Die meisten Angriffe auf WordPress-Websites nutzen Sicherheitslücken in Plugins, die bereits behoben sind. Inaktive Plugins zählen auch: Ihre Dateien bleiben erreichbar."
+
+#: includes/class-dmsc-integrity.php:306
+msgid "Update them, and delete the inactive ones you do not use."
+msgstr "Aktualisiere sie und lösche die inaktiven, die du nicht nutzt."
+
+#: includes/class-dmsc-integrity.php:317
+msgid "Automatic updates are disabled, security releases included"
+msgstr "Automatische Aktualisierungen sind deaktiviert, Sicherheitsupdates eingeschlossen"
+
+#: includes/class-dmsc-integrity.php:318
+msgid "AUTOMATIC_UPDATER_DISABLED or DISALLOW_FILE_MODS stop even the minor security releases of WordPress."
+msgstr "AUTOMATIC_UPDATER_DISABLED oder DISALLOW_FILE_MODS stoppen sogar die kleinen Sicherheitsupdates von WordPress."
+
+#: includes/class-dmsc-integrity.php:319
+msgid "Re-enable them unless updates are managed by your host or by a deployment process."
+msgstr "Aktiviere sie wieder, sofern Aktualisierungen nicht vom Hoster oder einem Deployment-Prozess verwaltet werden."
+
+#: includes/class-dmsc-integrity.php:326
+msgid "Automatic WordPress security releases are disabled"
+msgstr "Automatische WordPress-Sicherheitsupdates sind deaktiviert"
+
+#: includes/class-dmsc-integrity.php:327
+msgid "WP_AUTO_UPDATE_CORE is false in wp-config.php."
+msgstr "WP_AUTO_UPDATE_CORE ist in wp-config.php auf false gesetzt."
+
+#: includes/class-dmsc-integrity.php:328
+msgid "Set it to 'minor' at least."
+msgstr "Setze es mindestens auf 'minor'."
+
+#: includes/class-dmsc-integrity.php:340
+msgid "Automatic updates enabled for %1$d of %2$d plugins"
+msgstr "Automatische Aktualisierungen für %1$d von %2$d Plugins aktiviert"
+
+#: includes/class-dmsc-plugin.php:63
+msgid "Security Checkup"
+msgstr "Security Checkup"
+
+#: includes/class-dmsc-plugin.php:98
+msgid "Run checkup"
+msgstr "Prüfung starten"
+
+#: includes/class-dmsc-plugin.php:157
+msgid "Starting…"
+msgstr "Wird gestartet…"
+
+#: includes/class-dmsc-plugin.php:158
+msgid "Saving the report…"
+msgstr "Bericht wird gespeichert…"
+
+#: includes/class-dmsc-plugin.php:159
+msgid "The checkup stopped with an error. Reload the page and try again."
+msgstr "Die Prüfung wurde mit einem Fehler abgebrochen. Lade die Seite neu und versuche es erneut."
+
+#: includes/class-dmsc-plugin.php:184
+msgid "Versions and updates"
+msgstr "Versionen und Aktualisierungen"
+
+#: includes/class-dmsc-plugin.php:185
+msgid "WordPress core files"
+msgstr "WordPress-Core-Dateien"
+
+#: includes/class-dmsc-plugin.php:192
+msgid "Plugin files: %s"
+msgstr "Plugin-Dateien: %s"
+
+#: includes/class-dmsc-plugin.php:196
+msgid "Users, roles and capabilities"
+msgstr "Benutzer, Rollen und Berechtigungen"
+
+#: includes/class-dmsc-plugin.php:197 includes/class-dmsc-report.php:77
+msgid "Authentication surface"
+msgstr "Angriffsfläche der Anmeldung"
+
+#: includes/class-dmsc-plugin.php:198
+msgid "Files served to visitors"
+msgstr "An Besucher ausgelieferte Dateien"
+
+#: includes/class-dmsc-plugin.php:260
+msgid "Plugin files match wordpress.org"
+msgstr "Die Plugin-Dateien stimmen mit wordpress.org überein"
+
+#: includes/class-dmsc-plugin.php:275
+msgid "Checkup"
+msgstr "Prüfung"
+
+#: includes/class-dmsc-plugin.php:276
+msgid "Inventory"
+msgstr "Inventar"
+
+#: includes/class-dmsc-plugin.php:277
+msgid "Dottor Box"
+msgstr "Dottor Box"
+
+#: includes/class-dmsc-plugin.php:308
+msgid "Run the checkup"
+msgstr "Prüfung starten"
+
+#: includes/class-dmsc-plugin.php:316
+msgid "Last checkup: %s"
+msgstr "Letzte Prüfung: %s"
+
+#: includes/class-dmsc-plugin.php:325
+msgid "The checkup looks for modified core and plugin files, risky users and roles, weak spots in authentication and files that should not be downloadable. It only reads: nothing on the site is changed."
+msgstr "Die Prüfung sucht nach veränderten Core- und Plugin-Dateien, riskanten Benutzern und Rollen, Schwachstellen bei der Anmeldung und Dateien, die nicht abrufbar sein sollten. Sie liest nur: An der Website wird nichts geändert."
+
+#: includes/class-dmsc-plugin.php:356
+msgid "What a plugin cannot see"
+msgstr "Was ein Plugin nicht sieht"
+
+#: includes/class-dmsc-plugin.php:357
+msgid "Some risks are only visible from outside the site, and some vulnerabilities are known before they are public. Dottor Box checks the site from outside every week and tells you what to fix."
+msgstr "Manche Risiken sind nur von außerhalb der Website sichtbar, und manche Sicherheitslücken sind bekannt, bevor sie öffentlich werden. Dottor Box prüft die Website jede Woche von außen und sagt dir, was zu beheben ist."
+
+#: includes/class-dmsc-plugin.php:358
+msgid "Discover Dottor Box"
+msgstr "Dottor Box entdecken"
+
+#: includes/class-dmsc-plugin.php:375
+msgid "What to do:"
+msgstr "Was tun:"
+
+#: includes/class-dmsc-plugin.php:401
+msgid "yes"
+msgstr "ja"
+
+#: includes/class-dmsc-plugin.php:402
+msgid "no"
+msgstr "nein"
+
+#: includes/class-dmsc-plugin.php:405
+msgid "WordPress"
+msgstr "WordPress"
+
+#: includes/class-dmsc-plugin.php:406
+msgid "PHP"
+msgstr "PHP"
+
+#: includes/class-dmsc-plugin.php:407
+msgid "Database"
+msgstr "Datenbank"
+
+#: includes/class-dmsc-plugin.php:408
+msgid "Web server"
+msgstr "Webserver"
+
+#: includes/class-dmsc-plugin.php:409
+msgid "Language"
+msgstr "Sprache"
+
+#: includes/class-dmsc-plugin.php:410
+msgid "Multisite"
+msgstr "Multisite"
+
+#: includes/class-dmsc-plugin.php:417
+msgid "Plugins (%d)"
+msgstr "Plugins (%d)"
+
+#: includes/class-dmsc-plugin.php:419
+msgid "Plugin"
+msgstr "Plugin"
+
+#: includes/class-dmsc-plugin.php:419 includes/class-dmsc-plugin.php:438
+msgid "Version"
+msgstr "Version"
+
+#: includes/class-dmsc-plugin.php:419 includes/class-dmsc-plugin.php:438
+msgid "Active"
+msgstr "Aktiv"
+
+#: includes/class-dmsc-plugin.php:419 includes/class-dmsc-plugin.php:438
+msgid "Update"
+msgstr "Aktualisierung"
+
+#: includes/class-dmsc-plugin.php:419
+msgid "Auto-update"
+msgstr "Automatische Aktualisierung"
+
+#: includes/class-dmsc-plugin.php:436
+msgid "Themes (%d)"
+msgstr "Themes (%d)"
+
+#: includes/class-dmsc-plugin.php:438
+msgid "Theme"
+msgstr "Theme"
+
+#: includes/class-dmsc-plugin.php:443
+msgid "parent"
+msgstr "Eltern-Theme"
+
+#: includes/class-dmsc-plugin.php:456
+msgid "Must-use plugins and drop-ins"
+msgstr "Must-Use-Plugins und Drop-ins"
+
+#: includes/class-dmsc-plugin.php:477
+msgid "Verification by Dottor Box"
+msgstr "Prüfung durch Dottor Box"
+
+#: includes/class-dmsc-plugin.php:479
+msgid "Allow the Dottor Box scanner to read the inventory of this site"
+msgstr "Dem Scanner von Dottor Box erlauben, das Inventar dieser Website zu lesen"
+
+#: includes/class-dmsc-plugin.php:480
+msgid "Off by default. When on, the site answers only requests signed by Dottor Box for this site address, at most five minutes old and never repeated; any other request gets \"not found\". The answer is encrypted and contains versions of WordPress, PHP, plugins and themes and the list of findings of the last checkup, never user names, e-mail addresses, passwords or content. The site never contacts Dottor Box by itself."
+msgstr "Standardmäßig aus. Wenn aktiviert, beantwortet die Website nur von Dottor Box signierte Anfragen für die Adresse dieser Website, höchstens fünf Minuten alt und nie wiederholt; jede andere Anfrage erhält „nicht gefunden“. Die Antwort ist verschlüsselt und enthält die Versionen von WordPress, PHP, Plugins und Themes sowie die Befunde der letzten Prüfung, niemals Benutzernamen, E-Mail-Adressen, Passwörter oder Inhalte. Die Website kontaktiert Dottor Box nie von sich aus."
+
+#: includes/class-dmsc-plugin.php:485
+msgid "Last verification by Dottor Box: %s"
+msgstr "Letzte Prüfung durch Dottor Box: %s"
+
+#: includes/class-dmsc-plugin.php:488
+msgid "Dottor Box has never verified this site."
+msgstr "Dottor Box hat diese Website noch nie geprüft."
+
+#: includes/class-dmsc-plugin.php:491
+msgid "Badge"
+msgstr "Siegel"
+
+#: includes/class-dmsc-plugin.php:498
+msgid "Show \"Site protected by Dottor Marc\" in the site footer"
+msgstr "„Website geschützt von Dottor Marc“ in der Fußzeile der Website anzeigen"
+
+#: includes/class-dmsc-plugin.php:499
+msgid "Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to a page where visitors can check that the protection is real."
+msgstr "Nur verfügbar, solange Dottor Box die Website prüft (eine Prüfung in den letzten 30 Tagen). Das Siegel verlinkt auf eine Seite, auf der Besucher prüfen können, dass der Schutz echt ist."
+
+#: includes/class-dmsc-plugin.php:383
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d Eintrag"
+msgstr[1] "%d Einträge"
+
+#: includes/class-dmsc-report.php:52
+msgid "…and %d more"
+msgstr "…und %d weitere"
+
+#: includes/class-dmsc-report.php:75
+msgid "Integrity and updates"
+msgstr "Integrität und Aktualisierungen"
+
+#: includes/class-dmsc-report.php:76
+msgid "Who can do what"
+msgstr "Wer darf was"
+
+#: includes/class-dmsc-report.php:78
+msgid "Files that should not be served"
+msgstr "Dateien, die nicht abrufbar sein sollten"
+
+#: includes/class-dmsc-report.php:89
+msgid "Critical"
+msgstr "Kritisch"
+
+#: includes/class-dmsc-report.php:90
+msgid "High"
+msgstr "Hoch"
+
+#: includes/class-dmsc-report.php:91
+msgid "Medium"
+msgstr "Mittel"
+
+#: includes/class-dmsc-report.php:92
+msgid "Low"
+msgstr "Niedrig"
+
+#: includes/class-dmsc-report.php:93
+msgid "Info"
+msgstr "Info"
+
+#: includes/class-dmsc-report.php:94
+msgid "Not verifiable"
+msgstr "Nicht prüfbar"
+
+#: includes/class-dmsc-report.php:95
+msgid "OK"
+msgstr "OK"
+
+#: includes/class-dmsc-users.php:102
+msgid "Role \"%1$s\" has %2$d capabilities WordPress does not give it (default: %3$d)"
+msgstr "Die Rolle „%1$s“ hat %2$d Berechtigungen, die WordPress ihr nicht gibt (Standard: %3$d)"
+
+#: includes/class-dmsc-users.php:110
+msgid "Among them, capabilities that give control of the site: %s."
+msgstr "Darunter Berechtigungen, die Kontrolle über die Website geben: %s."
+
+#: includes/class-dmsc-users.php:113
+msgid "Plugins add capabilities when activated and do not remove them when deactivated: they stay with every user of this role."
+msgstr "Plugins fügen beim Aktivieren Berechtigungen hinzu und entfernen sie beim Deaktivieren nicht: Sie bleiben bei jedem Benutzer mit dieser Rolle."
+
+#: includes/class-dmsc-users.php:114
+msgid "Remove the capabilities that belong to plugins you no longer use, with a role editor plugin or WP-CLI (wp cap remove)."
+msgstr "Entferne die Berechtigungen nicht mehr genutzter Plugins mit einem Rollen-Editor-Plugin oder per WP-CLI (wp cap remove)."
+
+#: includes/class-dmsc-users.php:131
+msgid "%1$s: %2$d capabilities, %3$d users"
+msgstr "%1$s: %2$d Berechtigungen, %3$d Benutzer"
+
+#: includes/class-dmsc-users.php:148
+msgid "Non-standard roles with capabilities that control the site"
+msgstr "Nicht standardmäßige Rollen mit Berechtigungen, die die Website kontrollieren"
+
+#: includes/class-dmsc-users.php:149
+msgid "These roles were added by plugins, possibly removed long ago, and can manage plugins, users or settings."
+msgstr "Diese Rollen wurden von Plugins angelegt, die womöglich längst entfernt sind, und können Plugins, Benutzer oder Einstellungen verwalten."
+
+#: includes/class-dmsc-users.php:150
+msgid "Delete the roles of plugins you no longer use, after moving their users to a standard role."
+msgstr "Lösche die Rollen nicht mehr genutzter Plugins, nachdem du ihre Benutzer einer Standardrolle zugewiesen hast."
+
+#: includes/class-dmsc-users.php:159
+msgid "Roles that are not part of WordPress"
+msgstr "Rollen, die nicht zu WordPress gehören"
+
+#: includes/class-dmsc-users.php:160
+msgid "Usually left behind by plugins. A role with no users and no plugin is just clutter; one with users keeps granting what it grants."
+msgstr "Meist von Plugins zurückgelassen. Eine Rolle ohne Benutzer und ohne Plugin ist nur Ballast; eine mit Benutzern gewährt weiterhin, was sie gewährt."
+
+#: includes/class-dmsc-users.php:193
+msgid "%1$s: %2$d capabilities of its own (roles: %3$s)"
+msgstr "%1$s: %2$d eigene Berechtigungen (Rollen: %3$s)"
+
+#: includes/class-dmsc-users.php:204
+msgid "Users with capabilities of their own, outside their role"
+msgstr "Benutzer mit eigenen Berechtigungen außerhalb ihrer Rolle"
+
+#: includes/class-dmsc-users.php:205
+msgid "Plugins sometimes write capabilities straight into a user. They are not visible in the user screen and survive a change of role: a demoted user keeps them."
+msgstr "Plugins schreiben Berechtigungen manchmal direkt in einen Benutzer. Sie sind in der Benutzeransicht nicht sichtbar und überstehen einen Rollenwechsel: Ein herabgestufter Benutzer behält sie."
+
+#: includes/class-dmsc-users.php:206
+msgid "Remove them with WP-CLI (wp user remove-cap) or a role editor plugin."
+msgstr "Entferne sie per WP-CLI (wp user remove-cap) oder mit einem Rollen-Editor-Plugin."
+
+#: includes/class-dmsc-users.php:234
+msgid "Administrators created in the last 30 days"
+msgstr "In den letzten 30 Tagen angelegte Administratoren"
+
+#: includes/class-dmsc-users.php:235
+msgid "Creating an administrator is the first thing an attacker does after getting in."
+msgstr "Einen Administrator anzulegen ist das Erste, was ein Angreifer nach dem Eindringen tut."
+
+#: includes/class-dmsc-users.php:236
+msgid "Make sure you know who each of them is."
+msgstr "Stelle sicher, dass du weißt, wer jeder von ihnen ist."
+
+#: includes/class-dmsc-users.php:245
+msgid "An administrator is called \"admin\""
+msgstr "Ein Administrator heißt „admin“"
+
+#: includes/class-dmsc-users.php:246
+msgid "It is the first username every brute-force attack tries: half of the login is already guessed."
+msgstr "Es ist der erste Benutzername, den jeder Brute-Force-Angriff probiert: Die Hälfte der Anmeldung ist schon erraten."
+
+#: includes/class-dmsc-users.php:247
+msgid "Create a new administrator with a different name, move the content to it and delete \"admin\"."
+msgstr "Lege einen neuen Administrator mit anderem Namen an, übertrage ihm die Inhalte und lösche „admin“."
+
+#: includes/class-dmsc-users.php:259
+msgid "Every administrator account is a way in. Give the role only to who really needs it."
+msgstr "Jedes Administratorkonto ist ein Zugang. Vergib die Rolle nur an diejenigen, die sie wirklich brauchen."
+
+#: includes/class-dmsc-users.php:270
+msgid "No two-factor authentication plugin found"
+msgstr "Kein Plugin für Zwei-Faktor-Authentifizierung gefunden"
+
+#: includes/class-dmsc-users.php:271
+msgid "With a password only, a leaked or guessed password is enough to take the site. (If 2FA is enforced elsewhere, for example by your host, ignore this.)"
+msgstr "Mit nur einem Passwort genügt ein geleaktes oder erratenes Passwort, um die Website zu übernehmen. (Wenn 2FA anderweitig erzwungen wird, etwa vom Hoster, ignoriere diesen Hinweis.)"
+
+#: includes/class-dmsc-users.php:272
+msgid "Install a two-factor plugin and require it at least for administrators."
+msgstr "Installiere ein Zwei-Faktor-Plugin und verlange es zumindest für Administratoren."
+
+#: includes/class-dmsc-users.php:256
+msgid "%d administrator"
+msgid_plural "%d administrators"
+msgstr[0] "%d Administrator"
+msgstr[1] "%d Administratoren"

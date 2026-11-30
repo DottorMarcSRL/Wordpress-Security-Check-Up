@@ -55,16 +55,32 @@ class DMSC_Plugin {
 	}
 
 	/**
-	 * Tools > Security Checkup.
+	 * Top-level menu entry "Security Checkup".
 	 */
 	public static function menu() {
-		add_management_page(
+		add_menu_page(
 			__( 'Security Checkup by Dottor Marc', 'security-checkup-by-dottor-marc' ),
 			__( 'Security Checkup', 'security-checkup-by-dottor-marc' ),
 			'manage_options',
 			self::PAGE,
-			array( __CLASS__, 'page' )
+			array( __CLASS__, 'page' ),
+			'dashicons-shield',
+			80
 		);
+	}
+
+	/**
+	 * URL of the admin page, optionally on a tab.
+	 *
+	 * @param string $tab Tab.
+	 * @return string
+	 */
+	public static function page_url( $tab = '' ) {
+		$args = array( 'page' => self::PAGE );
+		if ( $tab ) {
+			$args['tab'] = $tab;
+		}
+		return add_query_arg( $args, admin_url( 'admin.php' ) );
 	}
 
 	/**
@@ -78,7 +94,7 @@ class DMSC_Plugin {
 			$links,
 			sprintf(
 				'<a href="%s">%s</a>',
-				esc_url( admin_url( 'tools.php?page=' . self::PAGE ) ),
+				esc_url( self::page_url() ),
 				esc_html__( 'Run checkup', 'security-checkup-by-dottor-marc' )
 			)
 		);
@@ -126,7 +142,7 @@ class DMSC_Plugin {
 	 * @param string $hook Admin page hook.
 	 */
 	public static function assets( $hook ) {
-		if ( 'tools_page_' . self::PAGE !== $hook ) {
+		if ( 'toplevel_page_' . self::PAGE !== $hook ) {
 			return;
 		}
 		wp_enqueue_style( 'dmsc-admin', DMSC_URL . 'assets/admin.css', array(), DMSC_VERSION );
@@ -267,7 +283,7 @@ class DMSC_Plugin {
 		foreach ( $tabs as $key => $label ) {
 			printf(
 				'<a href="%s" class="nav-tab%s">%s</a>',
-				esc_url( admin_url( 'tools.php?page=' . self::PAGE . '&tab=' . $key ) ),
+				esc_url( self::page_url( $key ) ),
 				$key === $tab ? ' nav-tab-active' : '',
 				esc_html( $label )
 			);

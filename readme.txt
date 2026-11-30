@@ -72,7 +72,7 @@ Some checks need the site to send requests to itself, and some hosts block them.
 
 = Will it slow down my site? =
 
-No. The checkup runs only when you start it, one step at a time, from Tools > Security Checkup.
+No. The checkup runs only when you start it, one step at a time, from the Security Checkup menu.
 
 == Changelog ==
 
