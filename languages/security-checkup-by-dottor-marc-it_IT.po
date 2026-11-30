@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Security Checkup by Dottor Marc 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security-checkup-by-dottor-marc\n"
-"POT-Creation-Date: 2026-11-30 14:50+0000\n"
-"PO-Revision-Date: 2026-11-30 14:50+0000\n"
+"POT-Creation-Date: 2026-11-30 15:00+0000\n"
+"PO-Revision-Date: 2026-11-30 15:00+0000\n"
 "Language: it_IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -465,199 +465,199 @@ msgstr "Impostalo almeno a 'minor'."
 msgid "Automatic updates enabled for %1$d of %2$d plugins"
 msgstr "Aggiornamenti automatici attivi per %1$d plugin su %2$d"
 
-#: includes/class-dmsc-plugin.php:63
+#: includes/class-dmsc-plugin.php:54
 msgid "Security Checkup"
 msgstr "Security Checkup"
 
-#: includes/class-dmsc-plugin.php:98
+#: includes/class-dmsc-plugin.php:89
 msgid "Run checkup"
 msgstr "Avvia il controllo"
 
-#: includes/class-dmsc-plugin.php:157
+#: includes/class-dmsc-plugin.php:148
 msgid "Starting…"
 msgstr "Avvio…"
 
-#: includes/class-dmsc-plugin.php:158
+#: includes/class-dmsc-plugin.php:149
 msgid "Saving the report…"
 msgstr "Salvataggio del report…"
 
-#: includes/class-dmsc-plugin.php:159
+#: includes/class-dmsc-plugin.php:150
 msgid "The checkup stopped with an error. Reload the page and try again."
 msgstr "Il controllo si è interrotto con un errore. Ricarica la pagina e riprova."
 
-#: includes/class-dmsc-plugin.php:184
+#: includes/class-dmsc-plugin.php:175
 msgid "Versions and updates"
 msgstr "Versioni e aggiornamenti"
 
-#: includes/class-dmsc-plugin.php:185
+#: includes/class-dmsc-plugin.php:176
 msgid "WordPress core files"
 msgstr "File del core di WordPress"
 
-#: includes/class-dmsc-plugin.php:192
+#: includes/class-dmsc-plugin.php:183
 msgid "Plugin files: %s"
 msgstr "File del plugin: %s"
 
-#: includes/class-dmsc-plugin.php:196
+#: includes/class-dmsc-plugin.php:187
 msgid "Users, roles and capabilities"
 msgstr "Utenti, ruoli e permessi"
 
-#: includes/class-dmsc-plugin.php:197 includes/class-dmsc-report.php:77
+#: includes/class-dmsc-plugin.php:188 includes/class-dmsc-report.php:77
 msgid "Authentication surface"
 msgstr "Superficie di autenticazione"
 
-#: includes/class-dmsc-plugin.php:198
+#: includes/class-dmsc-plugin.php:189
 msgid "Files served to visitors"
 msgstr "File serviti ai visitatori"
 
-#: includes/class-dmsc-plugin.php:260 includes/class-dmsc-plugin.php:289
+#: includes/class-dmsc-plugin.php:251 includes/class-dmsc-plugin.php:280
 msgid "Plugin files match wordpress.org"
 msgstr "I file dei plugin corrispondono a wordpress.org"
 
-#: includes/class-dmsc-plugin.php:303
+#: includes/class-dmsc-plugin.php:294
 msgid "Checkup"
 msgstr "Controllo"
 
-#: includes/class-dmsc-plugin.php:304
+#: includes/class-dmsc-plugin.php:295
 msgid "Inventory"
 msgstr "Inventario"
 
-#: includes/class-dmsc-plugin.php:305
+#: includes/class-dmsc-plugin.php:296
 msgid "Dottor Box"
 msgstr "Dottor Box"
 
-#: includes/class-dmsc-plugin.php:336
+#: includes/class-dmsc-plugin.php:327
 msgid "Run the checkup"
 msgstr "Avvia il controllo"
 
-#: includes/class-dmsc-plugin.php:344
+#: includes/class-dmsc-plugin.php:335
 msgid "Last checkup: %s"
 msgstr "Ultimo controllo: %s"
 
-#: includes/class-dmsc-plugin.php:353
+#: includes/class-dmsc-plugin.php:344
 msgid "The checkup looks for modified core and plugin files, risky users and roles, weak spots in authentication and files that should not be downloadable. It only reads: nothing on the site is changed."
 msgstr "Il controllo cerca file del core e dei plugin modificati, utenti e ruoli a rischio, punti deboli dell'autenticazione e file che non dovrebbero essere scaricabili. Legge soltanto: sul sito non viene cambiato nulla."
 
-#: includes/class-dmsc-plugin.php:384
+#: includes/class-dmsc-plugin.php:375
 msgid "What a plugin cannot see"
 msgstr "Quello che un plugin non vede"
 
-#: includes/class-dmsc-plugin.php:385
+#: includes/class-dmsc-plugin.php:376
 msgid "Some risks are only visible from outside the site, and some vulnerabilities are known before they are public. Dottor Box checks the site from outside every week and tells you what to fix."
 msgstr "Alcuni rischi si vedono solo dall'esterno del sito, e alcune vulnerabilità sono note prima di diventare pubbliche. Dottor Box controlla il sito dall'esterno ogni settimana e ti dice cosa sistemare."
 
-#: includes/class-dmsc-plugin.php:386
+#: includes/class-dmsc-plugin.php:377
 msgid "Discover Dottor Box"
 msgstr "Scopri Dottor Box"
 
-#: includes/class-dmsc-plugin.php:403
+#: includes/class-dmsc-plugin.php:394
 msgid "What to do:"
 msgstr "Cosa fare:"
 
-#: includes/class-dmsc-plugin.php:429
+#: includes/class-dmsc-plugin.php:420
 msgid "yes"
 msgstr "sì"
 
-#: includes/class-dmsc-plugin.php:430
+#: includes/class-dmsc-plugin.php:421
 msgid "no"
 msgstr "no"
 
-#: includes/class-dmsc-plugin.php:433
+#: includes/class-dmsc-plugin.php:424
 msgid "WordPress"
 msgstr "WordPress"
 
-#: includes/class-dmsc-plugin.php:434
+#: includes/class-dmsc-plugin.php:425
 msgid "PHP"
 msgstr "PHP"
 
-#: includes/class-dmsc-plugin.php:435
+#: includes/class-dmsc-plugin.php:426
 msgid "Database"
 msgstr "Database"
 
-#: includes/class-dmsc-plugin.php:436
+#: includes/class-dmsc-plugin.php:427
 msgid "Web server"
 msgstr "Server web"
 
-#: includes/class-dmsc-plugin.php:437
+#: includes/class-dmsc-plugin.php:428
 msgid "Language"
 msgstr "Lingua"
 
-#: includes/class-dmsc-plugin.php:438
+#: includes/class-dmsc-plugin.php:429
 msgid "Multisite"
 msgstr "Multisito"
 
-#: includes/class-dmsc-plugin.php:445
+#: includes/class-dmsc-plugin.php:436
 msgid "Plugins (%d)"
 msgstr "Plugin (%d)"
 
-#: includes/class-dmsc-plugin.php:447
+#: includes/class-dmsc-plugin.php:438
 msgid "Plugin"
 msgstr "Plugin"
 
-#: includes/class-dmsc-plugin.php:447 includes/class-dmsc-plugin.php:466
+#: includes/class-dmsc-plugin.php:438 includes/class-dmsc-plugin.php:457
 msgid "Version"
 msgstr "Versione"
 
-#: includes/class-dmsc-plugin.php:447 includes/class-dmsc-plugin.php:466
+#: includes/class-dmsc-plugin.php:438 includes/class-dmsc-plugin.php:457
 msgid "Active"
 msgstr "Attivo"
 
-#: includes/class-dmsc-plugin.php:447 includes/class-dmsc-plugin.php:466
+#: includes/class-dmsc-plugin.php:438 includes/class-dmsc-plugin.php:457
 msgid "Update"
 msgstr "Aggiornamento"
 
-#: includes/class-dmsc-plugin.php:447
+#: includes/class-dmsc-plugin.php:438
 msgid "Auto-update"
 msgstr "Aggiornamento automatico"
 
-#: includes/class-dmsc-plugin.php:464
+#: includes/class-dmsc-plugin.php:455
 msgid "Themes (%d)"
 msgstr "Temi (%d)"
 
-#: includes/class-dmsc-plugin.php:466
+#: includes/class-dmsc-plugin.php:457
 msgid "Theme"
 msgstr "Tema"
 
-#: includes/class-dmsc-plugin.php:471
+#: includes/class-dmsc-plugin.php:462
 msgid "parent"
 msgstr "genitore"
 
-#: includes/class-dmsc-plugin.php:484
+#: includes/class-dmsc-plugin.php:475
 msgid "Must-use plugins and drop-ins"
 msgstr "Plugin must-use e drop-in"
 
-#: includes/class-dmsc-plugin.php:505
+#: includes/class-dmsc-plugin.php:496
 msgid "Verification by Dottor Box"
 msgstr "Verifica da parte di Dottor Box"
 
-#: includes/class-dmsc-plugin.php:507
+#: includes/class-dmsc-plugin.php:498
 msgid "Allow the Dottor Box scanner to read the inventory of this site"
 msgstr "Consenti allo scanner di Dottor Box di leggere l'inventario di questo sito"
 
-#: includes/class-dmsc-plugin.php:508
+#: includes/class-dmsc-plugin.php:499
 msgid "Off by default. When on, the site answers only requests signed by Dottor Box for this site address, at most five minutes old and never repeated; any other request gets \"not found\". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes and the findings of a checkup run at that moment, never user names, e-mail addresses, passwords or content. The site never contacts Dottor Box by itself."
 msgstr "Spento di default. Quando è attivo, il sito risponde solo a richieste firmate da Dottor Box per l'indirizzo di questo sito, con al massimo cinque minuti e mai ripetute; ogni altra richiesta riceve \"non trovato\". La risposta è cifrata e contiene le versioni di WordPress, PHP, plugin e temi e i rilievi di un controllo eseguito in quel momento, mai nomi utente, indirizzi e-mail, password o contenuti. Il sito non contatta mai Dottor Box di sua iniziativa."
 
-#: includes/class-dmsc-plugin.php:513
+#: includes/class-dmsc-plugin.php:504
 msgid "Last verification by Dottor Box: %s"
 msgstr "Ultima verifica da parte di Dottor Box: %s"
 
-#: includes/class-dmsc-plugin.php:516
+#: includes/class-dmsc-plugin.php:507
 msgid "Dottor Box has never verified this site."
 msgstr "Dottor Box non ha mai verificato questo sito."
 
-#: includes/class-dmsc-plugin.php:519
+#: includes/class-dmsc-plugin.php:510
 msgid "Badge"
 msgstr "Bollino"
 
-#: includes/class-dmsc-plugin.php:526
+#: includes/class-dmsc-plugin.php:517
 msgid "Show \"Site protected by Dottor Marc\" in the site footer"
 msgstr "Mostra \"Sito protetto da Dottor Marc\" nel piè di pagina del sito"
 
-#: includes/class-dmsc-plugin.php:527
+#: includes/class-dmsc-plugin.php:518
 msgid "Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to a page where visitors can check that the protection is real."
 msgstr "Disponibile solo mentre Dottor Box verifica il sito (una verifica negli ultimi 30 giorni). Il bollino porta a una pagina dove i visitatori possono controllare che la protezione sia reale."
 
-#: includes/class-dmsc-plugin.php:411
+#: includes/class-dmsc-plugin.php:402
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] "%d elemento"

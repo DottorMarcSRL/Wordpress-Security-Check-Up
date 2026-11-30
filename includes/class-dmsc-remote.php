@@ -288,8 +288,8 @@ class DMSC_Remote {
 			load_textdomain( $domain, DMSC_DIR . 'languages/' . $domain . '-' . $lang . '.mo' );
 		}
 		$findings = DMSC_Plugin::run_all();
-		unload_textdomain( $domain );
-		DMSC_Plugin::load_textdomain();
+		// Back to the site language: WordPress reloads it when next needed.
+		unload_textdomain( $domain, true );
 
 		foreach ( $findings as $i => $f ) {
 			if ( in_array( $f['id'], self::PERSONAL, true ) ) {

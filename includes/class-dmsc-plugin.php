@@ -20,7 +20,6 @@ class DMSC_Plugin {
 	 * Registers the hooks.
 	 */
 	public static function init() {
-		add_action( 'init', array( __CLASS__, 'load_textdomain' ) );
 		add_action( 'rest_api_init', array( 'DMSC_Remote', 'register' ) );
 		add_action( 'wp_footer', array( 'DMSC_Badge', 'render' ) );
 
@@ -33,14 +32,6 @@ class DMSC_Plugin {
 			add_action( 'wp_ajax_dmsc_finish', array( __CLASS__, 'ajax_finish' ) );
 			add_filter( 'plugin_action_links_' . plugin_basename( DMSC_FILE ), array( __CLASS__, 'action_links' ) );
 		}
-	}
-
-	/**
-	 * Translations shipped with the plugin (wordpress.org language packs take
-	 * precedence when available).
-	 */
-	public static function load_textdomain() {
-		load_plugin_textdomain( 'security-checkup-by-dottor-marc', false, dirname( plugin_basename( DMSC_FILE ) ) . '/languages' );
 	}
 
 	/**
