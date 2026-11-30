@@ -4,7 +4,7 @@ Tags: security, malware, checksum, hardening, audit
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,7 +58,7 @@ This plugin connects to:
 * **WordPress.org checksums** – `api.wordpress.org/core/checksums/` and `downloads.wordpress.org/plugin-checksums/`, when you run a checkup, to download the official checksums of your WordPress version and of your plugins. Only the WordPress version, locale, plugin slugs and versions are sent, as part of the URL. [Terms](https://wordpress.org/about/privacy/).
 * **Your own site** – during a checkup the site sends requests to itself to check which files and endpoints an anonymous visitor can reach.
 
-**Dottor Box (optional, off by default).** The plugin never contacts Dottor Box. If you turn on "Verification by Dottor Box", the site answers requests from the Dottor Box scanner that are signed with its private key for this site address; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes, a one-way fingerprint of the secret keys (to spot the same keys on live and staging sites) and the list of findings of the last checkup. It never contains user names, e-mail addresses, passwords or content. Service provided by Dottor Marc S.r.l.: [privacy policy](https://www.dottormarc.it/privacy-policy/).
+**Dottor Box (optional, off by default).** The plugin never contacts Dottor Box. If you turn on "Verification by Dottor Box", the site answers requests from the Dottor Box scanner that are signed with its private key for this site address; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes, a one-way fingerprint of the secret keys (to spot the same keys on live and staging sites) and the findings of a checkup run at that moment (at most once every ten minutes). It never contains user names, e-mail addresses, passwords or content. Service provided by Dottor Marc S.r.l.: [privacy policy](https://www.dottormarc.it/privacy-policy/).
 
 == Frequently Asked Questions ==
 
@@ -76,5 +76,11 @@ No. The checkup runs only when you start it, one step at a time, from the Securi
 
 == Changelog ==
 
-= 0.1.0 =
-* First version.
+= 1.0.0 =
+* First public release.
+* Integrity of core and wordpress.org plugins against the official checksums; English copies of localized core files are not reported on sites whose language was changed after installation.
+* Roles and capabilities compared with the WordPress defaults, capabilities written into single users, leftover roles.
+* Authentication surface: XML-RPC and system.multicall, user enumeration, application passwords, login limits, wp-config.php, HTTPS, secret keys.
+* Files that should not be served, checked by downloading them.
+* Optional verification by Dottor Box and "Site protected by Dottor Marc" badge, both off by default.
+* Dedicated admin menu. Translations: Italian, German, Spanish.

@@ -505,7 +505,7 @@ class DMSC_Plugin {
 		echo '<tr><th scope="row">' . esc_html__( 'Verification by Dottor Box', 'security-checkup-by-dottor-marc' ) . '</th><td><label>';
 		printf( '<input type="checkbox" name="%s[remote]" value="1" %s> ', esc_attr( self::SETTINGS ), checked( self::setting( 'remote' ), true, false ) );
 		echo esc_html__( 'Allow the Dottor Box scanner to read the inventory of this site', 'security-checkup-by-dottor-marc' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'Off by default. When on, the site answers only requests signed by Dottor Box for this site address, at most five minutes old and never repeated; any other request gets "not found". The answer is encrypted and contains versions of WordPress, PHP, plugins and themes and the list of findings of the last checkup, never user names, e-mail addresses, passwords or content. The site never contacts Dottor Box by itself.', 'security-checkup-by-dottor-marc' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Off by default. When on, the site answers only requests signed by Dottor Box for this site address, at most five minutes old and never repeated; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes and the findings of a checkup run at that moment, never user names, e-mail addresses, passwords or content. The site never contacts Dottor Box by itself.', 'security-checkup-by-dottor-marc' ) . '</p>';
 		echo '<p class="description">' . esc_html(
 			$last
 				? sprintf(
