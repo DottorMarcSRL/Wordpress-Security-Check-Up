@@ -57,15 +57,27 @@ class DMSC_Integrity {
 			);
 		}
 
+		// A site whose language was changed after installation keeps the
+		// English copies of the few localized files (readme.html,
+		// wp-config-sample.php...): a file is modified only if it matches
+		// neither the site language nor English.
+		$english  = 'en_US' !== get_locale() ? self::core_checksums( 'en_US' ) : null;
 		$modified = array();
 		foreach ( $checksums as $path => $md5 ) {
 			if ( 0 === strpos( $path, 'wp-content/' ) ) {
 				continue; // Themes and plugins shipped with core change legitimately.
 			}
 			$file = ABSPATH . $path;
-			if ( is_file( $file ) && md5_file( $file ) !== $md5 ) {
+			if ( ! is_file( $file ) ) {
+				continue;
+			}
+			$actual = md5_file( $file );
+			if ( $actual !== $md5 && ! ( isset( $english[ $path ] ) && $english[ $path ] === $actual ) ) {
 				$modified[] = $path;
 			}
+		}
+		if ( $english ) {
+			$checksums += $english; // Also for the "unknown files" check below.
 		}
 
 		$findings = array();
@@ -351,16 +363,17 @@ class DMSC_Integrity {
 	 *
 	 * @return array|null path => md5
 	 */
-	private static function core_checksums() {
+	private static function core_checksums( $locale = null ) {
 		global $wp_version;
-		$key  = 'dmsc_core_cs_' . md5( $wp_version . get_locale() );
+		$locale = $locale ? $locale : ( get_locale() ? get_locale() : 'en_US' );
+		$key    = 'dmsc_core_cs_' . md5( $wp_version . $locale );
 		$sums = get_transient( $key );
 		if ( is_array( $sums ) ) {
 			return $sums;
 		}
 		require_once ABSPATH . 'wp-admin/includes/update.php';
-		$sums = get_core_checksums( $wp_version, get_locale() ? get_locale() : 'en_US' );
-		if ( ! is_array( $sums ) || ! $sums ) {
+		$sums = get_core_checksums( $wp_version, $locale );
+		if ( ( ! is_array( $sums ) || ! $sums ) && 'en_US' !== $locale ) {
 			$sums = get_core_checksums( $wp_version, 'en_US' );
 		}
 		if ( ! is_array( $sums ) || ! $sums ) {

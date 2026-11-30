@@ -99,7 +99,7 @@ class DMSC_Users {
 				$severity,
 				sprintf(
 					/* translators: 1: role name, 2: number of capabilities added, 3: number of default capabilities. */
-					__( 'Role "%1$s" has %2$d capabilities WordPress does not give it (default: %3$d)', 'security-checkup-by-dottor-marc' ),
+					_n( 'Role "%1$s" has %2$d capability WordPress does not give it (default: %3$d)', 'Role "%1$s" has %2$d capabilities WordPress does not give it (default: %3$d)', count( $added ), 'security-checkup-by-dottor-marc' ),
 					translate_user_role( $roles[ $role ]['name'] ),
 					count( $added ),
 					count( $caps )

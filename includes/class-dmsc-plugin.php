@@ -265,6 +265,34 @@ class DMSC_Plugin {
 	}
 
 	/**
+	 * Runs every check in one go (used for the Dottor Box verification; the
+	 * admin page runs the same steps one request at a time).
+	 *
+	 * @return array Findings, worst first.
+	 */
+	public static function run_all() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$findings = array_merge( DMSC_Integrity::versions(), DMSC_Integrity::core() );
+		$checked  = 0;
+		foreach ( array_keys( get_plugins() ) as $file ) {
+			if ( '.' !== dirname( $file ) ) {
+				++$checked;
+				$findings = array_merge( $findings, DMSC_Integrity::plugin( $file ) );
+			}
+		}
+		$issues = count( array_filter( $findings, static function ( $f ) {
+			return 0 === strpos( $f['id'], 'plugin-modified:' ) || 0 === strpos( $f['id'], 'plugin-extra-php:' );
+		} ) );
+		if ( $checked && ! $issues ) {
+			$findings[] = DMSC_Report::finding( 'plugins-ok', 'integrity', 'ok', __( 'Plugin files match wordpress.org', 'security-checkup-by-dottor-marc' ) );
+		}
+		$findings = array_merge( $findings, DMSC_Users::run(), DMSC_Auth::run(), DMSC_Files::run() );
+		return DMSC_Report::sort( $findings );
+	}
+
+	/**
 	 * The admin page.
 	 */
 	public static function page() {

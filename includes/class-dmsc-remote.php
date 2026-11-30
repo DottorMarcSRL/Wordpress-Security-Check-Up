@@ -14,7 +14,7 @@
  * and to choose which tests to run, instead of guessing from outside.
  *
  * Request:  POST /wp-json/dmsc/v1/inventory
- *           body:   {"v":1,"kid":"k1","enc":"e1","host":"example.com","ts":1764000000,"nonce":"<base64 16 bytes>"}
+ *           body:   {"v":1,"kid":"k1","enc":"e1","host":"example.com","ts":1764000000,"nonce":"<base64 16 bytes>","lang":"it_IT"}
  *           header: X-DMSC-Signature: base64(Ed25519 signature of the raw body)
  * Response: {"v":1,"kid":"e1","epk":"<b64>","nonce":"<b64>","ct":"<b64>"}
  *           key   = HKDF-SHA256(X25519(eph_sk, scanner_pk), 32, info "dmsc-v1-inventory", salt epk||scanner_pk)
@@ -90,7 +90,7 @@ class DMSC_Remote {
 			'time'      => time(),
 			'inventory' => DMSC_Inventory::collect(),
 			'salt_fp'   => DMSC_Auth::salt_fingerprint(),
-			'report'    => self::report_summary(),
+			'findings'  => self::fresh_findings( isset( $req['lang'] ) ? (string) $req['lang'] : 'en_US' ),
 		);
 		$sealed  = self::seal( wp_json_encode( $payload ), $req['enc'] );
 		if ( ! $sealed ) {
@@ -259,29 +259,45 @@ class DMSC_Remote {
 	}
 
 	/**
-	 * Ids and severities of the last local report: no texts, no user names.
-	 *
-	 * @return array|null
+	 * Languages the findings can be returned in.
 	 */
-	private static function report_summary() {
-		$r = DMSC_Report::load();
-		if ( ! $r ) {
-			return null;
+	const LANGS = array( 'en_US', 'it_IT', 'de_DE', 'es_ES' );
+
+	/**
+	 * Findings that list user names: only their count leaves the site.
+	 */
+	const PERSONAL = array( 'user-direct-caps', 'admins-recent', 'admins-count', 'app-passwords' );
+
+	/**
+	 * A checkup run now, in the requested language, cached for ten minutes so
+	 * that repeated requests do not load the site. Findings that would list
+	 * user names keep only their count.
+	 *
+	 * @param string $lang Locale.
+	 * @return array
+	 */
+	private static function fresh_findings( $lang ) {
+		$lang  = in_array( $lang, self::LANGS, true ) ? $lang : 'en_US';
+		$cache = get_transient( 'dmsc_remote_' . $lang );
+		if ( is_array( $cache ) ) {
+			return $cache;
 		}
-		$out = array();
-		foreach ( $r['findings'] as $f ) {
-			if ( 'ok' !== $f['severity'] ) {
-				$out[] = array(
-					'id'       => $f['id'],
-					'severity' => $f['severity'],
-					'count'    => $f['count'],
-				);
+		$domain = 'security-checkup-by-dottor-marc';
+		unload_textdomain( $domain );
+		if ( 'en_US' !== $lang ) {
+			load_textdomain( $domain, DMSC_DIR . 'languages/' . $domain . '-' . $lang . '.mo' );
+		}
+		$findings = DMSC_Plugin::run_all();
+		unload_textdomain( $domain );
+		DMSC_Plugin::load_textdomain();
+
+		foreach ( $findings as $i => $f ) {
+			if ( in_array( $f['id'], self::PERSONAL, true ) ) {
+				$findings[ $i ]['items'] = array();
 			}
 		}
-		return array(
-			'time'     => $r['time'],
-			'findings' => $out,
-		);
+		set_transient( 'dmsc_remote_' . $lang, $findings, 10 * MINUTE_IN_SECONDS );
+		return $findings;
 	}
 
 	/**
