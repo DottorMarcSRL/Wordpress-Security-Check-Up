@@ -2,7 +2,7 @@
 /**
  * Removes everything the plugin stored.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

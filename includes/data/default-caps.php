@@ -7,7 +7,7 @@
  * contributor 5, subscriber 2. The check compares against this set, never
  * against the site itself.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;

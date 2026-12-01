@@ -12,7 +12,7 @@
  * A .bak of a plugin hosted on wordpress.org is not a finding when it is
  * identical to the published file: that source is public anyway.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -41,7 +41,7 @@ class DMSC_Files {
 	 */
 	public static function run() {
 		if ( ! DMSC_Http::loopback_ok() ) {
-			return array( DMSC_Http::unknown( 'files-unknown', 'files', __( 'Exposed files not verifiable', 'security-checkup-by-dottor-marc' ) ) );
+			return array( DMSC_Http::unknown( 'files-unknown', 'files', __( 'Exposed files not verifiable', 'dottor-marc-security-checkup' ) ) );
 		}
 		return array_merge( self::fixed_urls(), self::directory_listing(), self::candidates() );
 	}
@@ -65,9 +65,9 @@ class DMSC_Files {
 				'version-files',
 				'files',
 				'low',
-				__( 'readme.html or license.txt are served', 'security-checkup-by-dottor-marc' ),
-				__( 'They tell anyone that the site runs WordPress and help guess its version.', 'security-checkup-by-dottor-marc' ),
-				__( 'Delete them (they come back with each update) or block them on the web server.', 'security-checkup-by-dottor-marc' ),
+				__( 'readme.html or license.txt are served', 'dottor-marc-security-checkup' ),
+				__( 'They tell anyone that the site runs WordPress and help guess its version.', 'dottor-marc-security-checkup' ),
+				__( 'Delete them (they come back with each update) or block them on the web server.', 'dottor-marc-security-checkup' ),
 				$version
 			);
 		}
@@ -83,9 +83,9 @@ class DMSC_Files {
 				'secret-files',
 				'files',
 				'critical',
-				__( 'Configuration or source control files are served to anyone', 'security-checkup-by-dottor-marc' ),
-				__( 'A copy of wp-config.php gives the database password; a .git folder gives the whole source code and its history; .env usually contains passwords and API keys.', 'security-checkup-by-dottor-marc' ),
-				__( 'Remove them from the web root now, then change every password they contain.', 'security-checkup-by-dottor-marc' ),
+				__( 'Configuration or source control files are served to anyone', 'dottor-marc-security-checkup' ),
+				__( 'A copy of wp-config.php gives the database password; a .git folder gives the whole source code and its history; .env usually contains passwords and API keys.', 'dottor-marc-security-checkup' ),
+				__( 'Remove them from the web root now, then change every password they contain.', 'dottor-marc-security-checkup' ),
 				$secrets
 			);
 		}
@@ -123,9 +123,9 @@ class DMSC_Files {
 				'directory-listing',
 				'files',
 				'medium',
-				__( 'Folder contents are listed to anyone', 'security-checkup-by-dottor-marc' ),
-				__( 'Anyone can browse these folders and find backups, logs and files that were never meant to be linked.', 'security-checkup-by-dottor-marc' ),
-				__( 'Disable directory listing on the web server (Options -Indexes on Apache).', 'security-checkup-by-dottor-marc' ),
+				__( 'Folder contents are listed to anyone', 'dottor-marc-security-checkup' ),
+				__( 'Anyone can browse these folders and find backups, logs and files that were never meant to be linked.', 'dottor-marc-security-checkup' ),
+				__( 'Disable directory listing on the web server (Options -Indexes on Apache).', 'dottor-marc-security-checkup' ),
 				$listed
 			),
 		);
@@ -164,18 +164,18 @@ class DMSC_Files {
 		$meta     = array(
 			'backup'  => array(
 				'high',
-				__( 'Backup copies of files are downloadable', 'security-checkup-by-dottor-marc' ),
-				__( 'A .bak, .old or ~ copy of a PHP file is not executed: the web server sends its source code, with whatever it contains (passwords, keys, logic of custom code).', 'security-checkup-by-dottor-marc' ),
+				__( 'Backup copies of files are downloadable', 'dottor-marc-security-checkup' ),
+				__( 'A .bak, .old or ~ copy of a PHP file is not executed: the web server sends its source code, with whatever it contains (passwords, keys, logic of custom code).', 'dottor-marc-security-checkup' ),
 			),
 			'log'     => array(
 				'high',
-				__( 'Log files are downloadable', 'security-checkup-by-dottor-marc' ),
-				__( 'Logs such as debug.log contain file paths, SQL queries, sometimes personal data and the payloads of past attacks.', 'security-checkup-by-dottor-marc' ),
+				__( 'Log files are downloadable', 'dottor-marc-security-checkup' ),
+				__( 'Logs such as debug.log contain file paths, SQL queries, sometimes personal data and the payloads of past attacks.', 'dottor-marc-security-checkup' ),
 			),
 			'archive' => array(
 				'critical',
-				__( 'Archives or database dumps are downloadable', 'security-checkup-by-dottor-marc' ),
-				__( 'A .zip or .sql file left in the web root is often a full backup: the whole database, users and password hashes included.', 'security-checkup-by-dottor-marc' ),
+				__( 'Archives or database dumps are downloadable', 'dottor-marc-security-checkup' ),
+				__( 'A .zip or .sql file left in the web root is often a full backup: the whole database, users and password hashes included.', 'dottor-marc-security-checkup' ),
 			),
 		);
 		foreach ( $groups as $type => $items ) {
@@ -189,10 +189,10 @@ class DMSC_Files {
 				$meta[ $type ][1],
 				$meta[ $type ][2] . ' ' . sprintf(
 					/* translators: %s: total size, e.g. 5.7 MB. */
-					__( 'Total downloadable: %s.', 'security-checkup-by-dottor-marc' ),
+					__( 'Total downloadable: %s.', 'dottor-marc-security-checkup' ),
 					size_format( $sizes[ $type ] )
 				),
-				__( 'Delete them or move them outside the web root. Changing permissions does not help: the web server owns the files.', 'security-checkup-by-dottor-marc' ),
+				__( 'Delete them or move them outside the web root. Changing permissions does not help: the web server owns the files.', 'dottor-marc-security-checkup' ),
 				$items
 			);
 		}
@@ -201,8 +201,8 @@ class DMSC_Files {
 				'backup-public-plugin',
 				'files',
 				'info',
-				__( 'Backup copies identical to public plugin files', 'security-checkup-by-dottor-marc' ),
-				__( 'Their content is already published on wordpress.org, so they reveal nothing. They can be deleted anyway.', 'security-checkup-by-dottor-marc' ),
+				__( 'Backup copies identical to public plugin files', 'dottor-marc-security-checkup' ),
+				__( 'Their content is already published on wordpress.org, so they reveal nothing. They can be deleted anyway.', 'dottor-marc-security-checkup' ),
 				'',
 				$public
 			);
@@ -214,15 +214,15 @@ class DMSC_Files {
 				'info',
 				sprintf(
 					/* translators: 1: files checked, 2: files found. */
-					__( 'Checked %1$d of %2$d suspicious files', 'security-checkup-by-dottor-marc' ),
+					__( 'Checked %1$d of %2$d suspicious files', 'dottor-marc-security-checkup' ),
 					self::MAX_PROBES,
 					count( $found )
 				),
-				__( 'The rest were not requested to keep the check light. Run it again after cleaning up.', 'security-checkup-by-dottor-marc' )
+				__( 'The rest were not requested to keep the check light. Run it again after cleaning up.', 'dottor-marc-security-checkup' )
 			);
 		}
 		if ( ! $findings ) {
-			$findings[] = DMSC_Report::finding( 'files-ok', 'files', 'ok', __( 'No backup, log or archive is served', 'security-checkup-by-dottor-marc' ) );
+			$findings[] = DMSC_Report::finding( 'files-ok', 'files', 'ok', __( 'No backup, log or archive is served', 'dottor-marc-security-checkup' ) );
 		}
 		return $findings;
 	}

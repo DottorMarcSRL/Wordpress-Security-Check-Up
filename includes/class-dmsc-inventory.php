@@ -5,7 +5,7 @@
  * It is what the Dottor Box scanner cannot reliably see from outside (many
  * sites hide plugin readme files), and it is the base of the integrity check.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;

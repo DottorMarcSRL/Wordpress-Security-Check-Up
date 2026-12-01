@@ -1,10 +1,10 @@
-=== Security Checkup by Dottor Marc ===
+=== Dottor Marc Security Checkup ===
 Contributors: dottormarc
 Tags: security, integrity, checksum, hardening, audit
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,11 +12,11 @@ Finds the risks that matter: modified core and plugin files, risky users and rol
 
 == Description ==
 
-Security Checkup looks at your site the way an attacker would, and tells you what to fix first. It only reads: nothing on the site is changed.
+Dottor Marc Security Checkup looks at your site the way an attacker would, and tells you what to fix first. It only reads: nothing on the site is changed.
 
 **Integrity**
 
-* WordPress core files against the official wordpress.org checksums. A modified core file is not a risk: it is a site that has already been compromised.
+* WordPress core files against the official wordpress.org checksums. Core files should never be edited: a modified file is reported as critical because it is often the sign of a compromise, though it can also come from a manual edit or an incomplete update.
 * Plugins hosted on wordpress.org against their official checksums, and PHP files that are not part of the plugin.
 * Unknown PHP files inside wp-admin, wp-includes and the site root.
 * PHP versions that no longer receive security fixes, outdated WordPress, plugins and themes, automatic updates.
@@ -58,7 +58,7 @@ This plugin connects to:
 * **WordPress.org checksums** – `api.wordpress.org/core/checksums/` and `downloads.wordpress.org/plugin-checksums/`, when you run a checkup, to download the official checksums of your WordPress version and of your plugins. Only the WordPress version, locale, plugin slugs and versions are sent, as part of the URL. [Terms](https://wordpress.org/about/privacy/).
 * **Your own site** – during a checkup the site sends requests to itself to check which files and endpoints an anonymous visitor can reach.
 
-**Dottor Box (optional, off by default).** The plugin never contacts Dottor Box. If you turn on "Verification by Dottor Box", the site answers requests from the Dottor Box scanner that are signed with its private key for this site address; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes, a one-way fingerprint of the secret keys (to spot the same keys on live and staging sites) and the findings of a checkup run at that moment (at most once every ten minutes). It never contains user names, e-mail addresses, passwords or content. Service provided by Dottor Marc S.r.l.: [privacy policy](https://dottorbox.it/privacy/).
+**Dottor Box (optional, off by default).** The plugin never contacts Dottor Box. If you turn on "Verification by Dottor Box", the site answers requests from the Dottor Box scanner that are signed with its private key for this site address; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes, the findings of a checkup run at that moment (at most once every ten minutes). It never contains user names, e-mail addresses, passwords or content. Service provided by Dottor Marc S.r.l.: [privacy policy](https://dottorbox.it/privacy/).
 
 == Frequently Asked Questions ==
 
@@ -75,6 +75,12 @@ Some checks need the site to send requests to itself, and some hosts block them.
 No. The checkup runs only when you start it, one step at a time, from the Security Checkup menu.
 
 == Changelog ==
+
+= 1.0.3 =
+* New name: Dottor Marc Security Checkup.
+* Clearer wording for modified core and plugin files: they can also come from a manual edit.
+* The answer to Dottor Box no longer contains anything derived from the secret keys.
+* Translations are now provided by translate.wordpress.org.
 
 = 1.0.2 =
 * The "Site protected by Dottor Marc" badge links to my.dottorbox.it.

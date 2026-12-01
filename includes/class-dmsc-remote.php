@@ -20,7 +20,7 @@
  *           key   = HKDF-SHA256(X25519(eph_sk, scanner_pk), 32, info "dmsc-v1-inventory", salt epk||scanner_pk)
  *           ct    = ChaCha20-Poly1305-IETF(json, aad epk, nonce, key) (tag appended)
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -89,7 +89,6 @@ class DMSC_Remote {
 			'host'      => $req['host'],
 			'time'      => time(),
 			'inventory' => DMSC_Inventory::collect(),
-			'salt_fp'   => DMSC_Auth::salt_fingerprint(),
 			'findings'  => self::fresh_findings( isset( $req['lang'] ) ? (string) $req['lang'] : 'en_US' ),
 		);
 		$sealed  = self::seal( wp_json_encode( $payload ), $req['enc'] );
@@ -282,10 +281,11 @@ class DMSC_Remote {
 		if ( is_array( $cache ) ) {
 			return $cache;
 		}
-		$domain = 'security-checkup-by-dottor-marc';
+		$domain = 'dottor-marc-security-checkup';
 		unload_textdomain( $domain );
 		if ( 'en_US' !== $lang ) {
-			load_textdomain( $domain, DMSC_DIR . 'languages/' . $domain . '-' . $lang . '.mo' );
+			// Language pack from translate.wordpress.org, if installed.
+			load_textdomain( $domain, WP_LANG_DIR . '/plugins/' . $domain . '-' . $lang . '.mo' );
 		}
 		$findings = DMSC_Plugin::run_all();
 		// Back to the site language: WordPress reloads it when next needed.

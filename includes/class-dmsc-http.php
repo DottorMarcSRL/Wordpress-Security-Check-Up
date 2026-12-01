@@ -9,7 +9,7 @@
  * Many hosts block loopback requests: when the site cannot reach itself the
  * checks that depend on it are reported as "not verifiable", never as passed.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -38,7 +38,7 @@ class DMSC_Http {
 				'limit_response_size' => 4096,
 				/** This filter is documented in wp-includes/class-wp-http-streams.php */
 				'sslverify'           => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
-				'user-agent'          => 'SecurityCheckupByDottorMarc/' . DMSC_VERSION . '; ' . home_url( '/' ),
+				'user-agent'          => 'DottorMarcSecurityCheckup/' . DMSC_VERSION . '; ' . home_url( '/' ),
 			),
 			$extra
 		);
@@ -93,7 +93,7 @@ class DMSC_Http {
 			$section,
 			'unknown',
 			$what,
-			__( 'The site cannot send requests to itself (the host or a firewall blocks them), so this check cannot run from here. It is not a pass: it has to be verified from outside.', 'security-checkup-by-dottor-marc' )
+			__( 'The site cannot send requests to itself (the host or a firewall blocks them), so this check cannot run from here. It is not a pass: it has to be verified from outside.', 'dottor-marc-security-checkup' )
 		);
 	}
 }

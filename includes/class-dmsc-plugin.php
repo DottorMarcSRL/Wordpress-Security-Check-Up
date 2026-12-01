@@ -5,7 +5,7 @@
  * The checkup runs in steps from the browser (one request per step) so that a
  * site with many plugins never hits the PHP time limit of a single request.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 class DMSC_Plugin {
 
 	const SETTINGS = 'dmsc_settings';
-	const PAGE     = 'security-checkup-by-dottor-marc';
+	const PAGE     = 'dottor-marc-security-checkup';
 	const RUN      = 'dmsc_run_';
 
 	/**
@@ -50,8 +50,8 @@ class DMSC_Plugin {
 	 */
 	public static function menu() {
 		add_menu_page(
-			__( 'Security Checkup by Dottor Marc', 'security-checkup-by-dottor-marc' ),
-			__( 'Security Checkup', 'security-checkup-by-dottor-marc' ),
+			__( 'Dottor Marc Security Checkup', 'dottor-marc-security-checkup' ),
+			__( 'Security Checkup', 'dottor-marc-security-checkup' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'page' ),
@@ -86,7 +86,7 @@ class DMSC_Plugin {
 			sprintf(
 				'<a href="%s">%s</a>',
 				esc_url( self::page_url() ),
-				esc_html__( 'Run checkup', 'security-checkup-by-dottor-marc' )
+				esc_html__( 'Run checkup', 'dottor-marc-security-checkup' )
 			)
 		);
 		return $links;
@@ -145,9 +145,9 @@ class DMSC_Plugin {
 				'ajax'  => admin_url( 'admin-ajax.php' ),
 				'nonce' => wp_create_nonce( 'dmsc_run' ),
 				'i18n'  => array(
-					'starting' => __( 'Starting…', 'security-checkup-by-dottor-marc' ),
-					'saving'   => __( 'Saving the report…', 'security-checkup-by-dottor-marc' ),
-					'error'    => __( 'The checkup stopped with an error. Reload the page and try again.', 'security-checkup-by-dottor-marc' ),
+					'starting' => __( 'Starting…', 'dottor-marc-security-checkup' ),
+					'saving'   => __( 'Saving the report…', 'dottor-marc-security-checkup' ),
+					'error'    => __( 'The checkup stopped with an error. Reload the page and try again.', 'dottor-marc-security-checkup' ),
 				),
 			)
 		);
@@ -172,21 +172,21 @@ class DMSC_Plugin {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
 		$steps = array(
-			array( 'versions', __( 'Versions and updates', 'security-checkup-by-dottor-marc' ) ),
-			array( 'core', __( 'WordPress core files', 'security-checkup-by-dottor-marc' ) ),
+			array( 'versions', __( 'Versions and updates', 'dottor-marc-security-checkup' ) ),
+			array( 'core', __( 'WordPress core files', 'dottor-marc-security-checkup' ) ),
 		);
 		foreach ( get_plugins() as $file => $data ) {
 			if ( '.' !== dirname( $file ) ) {
 				$steps[] = array(
 					'plugin:' . $file,
 					/* translators: %s: plugin name. */
-					sprintf( __( 'Plugin files: %s', 'security-checkup-by-dottor-marc' ), $data['Name'] ),
+					sprintf( __( 'Plugin files: %s', 'dottor-marc-security-checkup' ), $data['Name'] ),
 				);
 			}
 		}
-		$steps[] = array( 'users', __( 'Users, roles and capabilities', 'security-checkup-by-dottor-marc' ) );
-		$steps[] = array( 'auth', __( 'Authentication surface', 'security-checkup-by-dottor-marc' ) );
-		$steps[] = array( 'files', __( 'Files served to visitors', 'security-checkup-by-dottor-marc' ) );
+		$steps[] = array( 'users', __( 'Users, roles and capabilities', 'dottor-marc-security-checkup' ) );
+		$steps[] = array( 'auth', __( 'Authentication surface', 'dottor-marc-security-checkup' ) );
+		$steps[] = array( 'files', __( 'Files served to visitors', 'dottor-marc-security-checkup' ) );
 
 		set_transient(
 			self::RUN . get_current_user_id(),
@@ -248,7 +248,7 @@ class DMSC_Plugin {
 			return 0 === strpos( $f['id'], 'plugin-modified:' ) || 0 === strpos( $f['id'], 'plugin-extra-php:' );
 		} ) );
 		if ( $checked && ! $issues ) {
-			$findings[] = DMSC_Report::finding( 'plugins-ok', 'integrity', 'ok', __( 'Plugin files match wordpress.org', 'security-checkup-by-dottor-marc' ) );
+			$findings[] = DMSC_Report::finding( 'plugins-ok', 'integrity', 'ok', __( 'Plugin files match wordpress.org', 'dottor-marc-security-checkup' ) );
 		}
 		DMSC_Report::save( $findings );
 		delete_transient( self::RUN . get_current_user_id() );
@@ -277,7 +277,7 @@ class DMSC_Plugin {
 			return 0 === strpos( $f['id'], 'plugin-modified:' ) || 0 === strpos( $f['id'], 'plugin-extra-php:' );
 		} ) );
 		if ( $checked && ! $issues ) {
-			$findings[] = DMSC_Report::finding( 'plugins-ok', 'integrity', 'ok', __( 'Plugin files match wordpress.org', 'security-checkup-by-dottor-marc' ) );
+			$findings[] = DMSC_Report::finding( 'plugins-ok', 'integrity', 'ok', __( 'Plugin files match wordpress.org', 'dottor-marc-security-checkup' ) );
 		}
 		$findings = array_merge( $findings, DMSC_Users::run(), DMSC_Auth::run(), DMSC_Files::run() );
 		return DMSC_Report::sort( $findings );
@@ -291,13 +291,13 @@ class DMSC_Plugin {
 			return;
 		}
 		$tabs = array(
-			'report'    => __( 'Checkup', 'security-checkup-by-dottor-marc' ),
-			'inventory' => __( 'Inventory', 'security-checkup-by-dottor-marc' ),
-			'settings'  => __( 'Dottor Box', 'security-checkup-by-dottor-marc' ),
+			'report'    => __( 'Checkup', 'dottor-marc-security-checkup' ),
+			'inventory' => __( 'Inventory', 'dottor-marc-security-checkup' ),
+			'settings'  => __( 'Dottor Box', 'dottor-marc-security-checkup' ),
 		);
 		$tab  = isset( $_GET['tab'] ) && isset( $tabs[ $_GET['tab'] ] ) ? sanitize_key( $_GET['tab'] ) : 'report'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Navigation only.
 		echo '<div class="wrap dmsc">';
-		echo '<h1>' . esc_html__( 'Security Checkup by Dottor Marc', 'security-checkup-by-dottor-marc' ) . '</h1>';
+		echo '<h1>' . esc_html__( 'Dottor Marc Security Checkup', 'dottor-marc-security-checkup' ) . '</h1>';
 		echo '<nav class="nav-tab-wrapper">';
 		foreach ( $tabs as $key => $label ) {
 			printf(
@@ -324,7 +324,7 @@ class DMSC_Plugin {
 	private static function page_report() {
 		$report = DMSC_Report::load();
 		echo '<div class="dmsc-run">';
-		printf( '<button type="button" class="button button-primary button-hero" id="dmsc-start">%s</button>', esc_html__( 'Run the checkup', 'security-checkup-by-dottor-marc' ) );
+		printf( '<button type="button" class="button button-primary button-hero" id="dmsc-start">%s</button>', esc_html__( 'Run the checkup', 'dottor-marc-security-checkup' ) );
 		echo '<div class="dmsc-progress" hidden><progress max="100" value="0"></progress> <span class="dmsc-progress-label"></span></div>';
 		if ( $report ) {
 			printf(
@@ -332,7 +332,7 @@ class DMSC_Plugin {
 				esc_html(
 					sprintf(
 						/* translators: %s: date and time. */
-						__( 'Last checkup: %s', 'security-checkup-by-dottor-marc' ),
+						__( 'Last checkup: %s', 'dottor-marc-security-checkup' ),
 						wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $report['time'] )
 					)
 				)
@@ -341,7 +341,7 @@ class DMSC_Plugin {
 		echo '</div>';
 
 		if ( ! $report ) {
-			echo '<p>' . esc_html__( 'The checkup looks for modified core and plugin files, risky users and roles, weak spots in authentication and files that should not be downloadable. It only reads: nothing on the site is changed.', 'security-checkup-by-dottor-marc' ) . '</p>';
+			echo '<p>' . esc_html__( 'The checkup looks for modified core and plugin files, risky users and roles, weak spots in authentication and files that should not be downloadable. It only reads: nothing on the site is changed.', 'dottor-marc-security-checkup' ) . '</p>';
 			return;
 		}
 
@@ -372,9 +372,9 @@ class DMSC_Plugin {
 			echo '</div>';
 		}
 
-		echo '<div class="dmsc-box"><h2>' . esc_html__( 'What a plugin cannot see', 'security-checkup-by-dottor-marc' ) . '</h2><p>';
-		echo esc_html__( 'Some risks are only visible from outside the site, and some vulnerabilities are known before they are public. Dottor Box checks the site from outside every week and tells you what to fix.', 'security-checkup-by-dottor-marc' );
-		printf( ' <a href="%s" target="_blank" rel="noopener">%s</a>', esc_url( 'https://dottorbox.it/' ), esc_html__( 'Discover Dottor Box', 'security-checkup-by-dottor-marc' ) );
+		echo '<div class="dmsc-box"><h2>' . esc_html__( 'What a plugin cannot see', 'dottor-marc-security-checkup' ) . '</h2><p>';
+		echo esc_html__( 'Some risks are only visible from outside the site, and some vulnerabilities are known before they are public. Dottor Box checks the site from outside every week and tells you what to fix.', 'dottor-marc-security-checkup' );
+		printf( ' <a href="%s" target="_blank" rel="noopener">%s</a>', esc_url( 'https://dottorbox.it/' ), esc_html__( 'Discover Dottor Box', 'dottor-marc-security-checkup' ) );
 		echo '</p></div>';
 	}
 
@@ -391,7 +391,7 @@ class DMSC_Plugin {
 			echo '<p>' . esc_html( $f['detail'] ) . '</p>';
 		}
 		if ( '' !== $f['fix'] ) {
-			echo '<p class="dmsc-fix"><em>' . esc_html__( 'What to do:', 'security-checkup-by-dottor-marc' ) . '</em> ' . esc_html( $f['fix'] ) . '</p>';
+			echo '<p class="dmsc-fix"><em>' . esc_html__( 'What to do:', 'dottor-marc-security-checkup' ) . '</em> ' . esc_html( $f['fix'] ) . '</p>';
 		}
 		if ( $f['items'] ) {
 			printf(
@@ -399,7 +399,7 @@ class DMSC_Plugin {
 				esc_html(
 					sprintf(
 						/* translators: %d: number of items. */
-						_n( '%d item', '%d items', $f['count'], 'security-checkup-by-dottor-marc' ),
+						_n( '%d item', '%d items', $f['count'], 'dottor-marc-security-checkup' ),
 						$f['count']
 					)
 				)
@@ -417,25 +417,25 @@ class DMSC_Plugin {
 	 */
 	private static function page_inventory() {
 		$inv = DMSC_Inventory::collect();
-		$yes = __( 'yes', 'security-checkup-by-dottor-marc' );
-		$no  = __( 'no', 'security-checkup-by-dottor-marc' );
+		$yes = __( 'yes', 'dottor-marc-security-checkup' );
+		$no  = __( 'no', 'dottor-marc-security-checkup' );
 		echo '<table class="widefat striped dmsc-table"><tbody>';
 		$rows = array(
-			__( 'WordPress', 'security-checkup-by-dottor-marc' ) => $inv['wordpress']['version'] . ( $inv['wordpress']['update'] ? ' → ' . $inv['wordpress']['update'] : '' ),
-			__( 'PHP', 'security-checkup-by-dottor-marc' )       => $inv['php'],
-			__( 'Database', 'security-checkup-by-dottor-marc' )  => $inv['database'],
-			__( 'Web server', 'security-checkup-by-dottor-marc' ) => $inv['server'],
-			__( 'Language', 'security-checkup-by-dottor-marc' )  => $inv['wordpress']['locale'],
-			__( 'Multisite', 'security-checkup-by-dottor-marc' ) => $inv['wordpress']['multisite'] ? $yes : $no,
+			__( 'WordPress', 'dottor-marc-security-checkup' ) => $inv['wordpress']['version'] . ( $inv['wordpress']['update'] ? ' → ' . $inv['wordpress']['update'] : '' ),
+			__( 'PHP', 'dottor-marc-security-checkup' )       => $inv['php'],
+			__( 'Database', 'dottor-marc-security-checkup' )  => $inv['database'],
+			__( 'Web server', 'dottor-marc-security-checkup' ) => $inv['server'],
+			__( 'Language', 'dottor-marc-security-checkup' )  => $inv['wordpress']['locale'],
+			__( 'Multisite', 'dottor-marc-security-checkup' ) => $inv['wordpress']['multisite'] ? $yes : $no,
 		);
 		foreach ( $rows as $k => $v ) {
 			printf( '<tr><th>%s</th><td>%s</td></tr>', esc_html( $k ), esc_html( $v ) );
 		}
 		echo '</tbody></table>';
 
-		printf( '<h2>%s</h2>', esc_html( sprintf( /* translators: %d: number of plugins. */ __( 'Plugins (%d)', 'security-checkup-by-dottor-marc' ), count( $inv['plugins'] ) ) ) );
+		printf( '<h2>%s</h2>', esc_html( sprintf( /* translators: %d: number of plugins. */ __( 'Plugins (%d)', 'dottor-marc-security-checkup' ), count( $inv['plugins'] ) ) ) );
 		echo '<table class="widefat striped dmsc-table"><thead><tr>';
-		foreach ( array( __( 'Plugin', 'security-checkup-by-dottor-marc' ), __( 'Version', 'security-checkup-by-dottor-marc' ), __( 'Active', 'security-checkup-by-dottor-marc' ), __( 'Update', 'security-checkup-by-dottor-marc' ), __( 'Auto-update', 'security-checkup-by-dottor-marc' ) ) as $h ) {
+		foreach ( array( __( 'Plugin', 'dottor-marc-security-checkup' ), __( 'Version', 'dottor-marc-security-checkup' ), __( 'Active', 'dottor-marc-security-checkup' ), __( 'Update', 'dottor-marc-security-checkup' ), __( 'Auto-update', 'dottor-marc-security-checkup' ) ) as $h ) {
 			echo '<th>' . esc_html( $h ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
@@ -452,14 +452,14 @@ class DMSC_Plugin {
 		}
 		echo '</tbody></table>';
 
-		printf( '<h2>%s</h2>', esc_html( sprintf( /* translators: %d: number of themes. */ __( 'Themes (%d)', 'security-checkup-by-dottor-marc' ), count( $inv['themes'] ) ) ) );
+		printf( '<h2>%s</h2>', esc_html( sprintf( /* translators: %d: number of themes. */ __( 'Themes (%d)', 'dottor-marc-security-checkup' ), count( $inv['themes'] ) ) ) );
 		echo '<table class="widefat striped dmsc-table"><thead><tr>';
-		foreach ( array( __( 'Theme', 'security-checkup-by-dottor-marc' ), __( 'Version', 'security-checkup-by-dottor-marc' ), __( 'Active', 'security-checkup-by-dottor-marc' ), __( 'Update', 'security-checkup-by-dottor-marc' ) ) as $h ) {
+		foreach ( array( __( 'Theme', 'dottor-marc-security-checkup' ), __( 'Version', 'dottor-marc-security-checkup' ), __( 'Active', 'dottor-marc-security-checkup' ), __( 'Update', 'dottor-marc-security-checkup' ) ) as $h ) {
 			echo '<th>' . esc_html( $h ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
 		foreach ( $inv['themes'] as $t ) {
-			$state = $t['active'] ? $yes : ( $t['parent'] ? __( 'parent', 'security-checkup-by-dottor-marc' ) : $no );
+			$state = $t['active'] ? $yes : ( $t['parent'] ? __( 'parent', 'dottor-marc-security-checkup' ) : $no );
 			printf(
 				'<tr><td>%s<br><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td></tr>',
 				esc_html( $t['name'] ),
@@ -472,7 +472,7 @@ class DMSC_Plugin {
 		echo '</tbody></table>';
 
 		if ( $inv['mu_plugins'] || $inv['dropins'] ) {
-			echo '<h2>' . esc_html__( 'Must-use plugins and drop-ins', 'security-checkup-by-dottor-marc' ) . '</h2><ul>';
+			echo '<h2>' . esc_html__( 'Must-use plugins and drop-ins', 'dottor-marc-security-checkup' ) . '</h2><ul>';
 			foreach ( $inv['mu_plugins'] as $m ) {
 				echo '<li><code>' . esc_html( $m['file'] ) . '</code> ' . esc_html( $m['name'] . ' ' . $m['version'] ) . '</li>';
 			}
@@ -493,29 +493,29 @@ class DMSC_Plugin {
 		settings_fields( 'dmsc' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Verification by Dottor Box', 'security-checkup-by-dottor-marc' ) . '</th><td><label>';
+		echo '<tr><th scope="row">' . esc_html__( 'Verification by Dottor Box', 'dottor-marc-security-checkup' ) . '</th><td><label>';
 		printf( '<input type="checkbox" name="%s[remote]" value="1" %s> ', esc_attr( self::SETTINGS ), checked( self::setting( 'remote' ), true, false ) );
-		echo esc_html__( 'Allow the Dottor Box scanner to read the inventory of this site', 'security-checkup-by-dottor-marc' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'Off by default. When on, the site answers only requests signed by Dottor Box for this site address, at most five minutes old and never repeated; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes and the findings of a checkup run at that moment, never user names, e-mail addresses, passwords or content. The site never contacts Dottor Box by itself.', 'security-checkup-by-dottor-marc' ) . '</p>';
+		echo esc_html__( 'Allow the Dottor Box scanner to read the inventory of this site', 'dottor-marc-security-checkup' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'Off by default. When on, the site answers only requests signed by Dottor Box for this site address, at most five minutes old and never repeated; any other request gets "not found". The answer is encrypted and contains the versions of WordPress, PHP, plugins and themes and the findings of a checkup run at that moment, never user names, e-mail addresses, passwords or content. The site never contacts Dottor Box by itself.', 'dottor-marc-security-checkup' ) . '</p>';
 		echo '<p class="description">' . esc_html(
 			$last
 				? sprintf(
 					/* translators: %s: date and time. */
-					__( 'Last verification by Dottor Box: %s', 'security-checkup-by-dottor-marc' ),
+					__( 'Last verification by Dottor Box: %s', 'dottor-marc-security-checkup' ),
 					wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $last )
 				)
-				: __( 'Dottor Box has never verified this site.', 'security-checkup-by-dottor-marc' )
+				: __( 'Dottor Box has never verified this site.', 'dottor-marc-security-checkup' )
 		) . '</p></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Badge', 'security-checkup-by-dottor-marc' ) . '</th><td><label>';
+		echo '<tr><th scope="row">' . esc_html__( 'Badge', 'dottor-marc-security-checkup' ) . '</th><td><label>';
 		printf(
 			'<input type="checkbox" name="%s[badge]" value="1" %s %s> ',
 			esc_attr( self::SETTINGS ),
 			checked( self::setting( 'badge' ) && $available, true, false ),
 			disabled( $available, false, false )
 		);
-		echo esc_html__( 'Show "Site protected by Dottor Marc" in the site footer', 'security-checkup-by-dottor-marc' ) . '</label>';
-		echo '<p class="description">' . esc_html__( 'Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to Dottor Box (my.dottorbox.it).', 'security-checkup-by-dottor-marc' ) . '</p></td></tr>';
+		echo esc_html__( 'Show "Site protected by Dottor Marc" in the site footer', 'dottor-marc-security-checkup' ) . '</label>';
+		echo '<p class="description">' . esc_html__( 'Available only while Dottor Box is verifying the site (a verification in the last 30 days). The badge links to Dottor Box (my.dottorbox.it).', 'dottor-marc-security-checkup' ) . '</p></td></tr>';
 
 		echo '</tbody></table>';
 		submit_button();

@@ -7,7 +7,7 @@
  * actually verifying the site: a valid signed request in the last 30 days.
  * Otherwise anyone could switch it on and the badge would mean nothing.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -39,7 +39,7 @@ class DMSC_Badge {
 			esc_attr( 'text-align:center;font-size:12px;line-height:1.5;padding:8px 0;' ),
 			esc_url( $url ),
 			esc_attr( 'color:inherit;text-decoration:none;opacity:.8;' ),
-			'&#128737;&#xFE0F; ' . esc_html__( 'Site protected by Dottor Marc', 'security-checkup-by-dottor-marc' )
+			'&#128737;&#xFE0F; ' . esc_html__( 'Site protected by Dottor Marc', 'dottor-marc-security-checkup' )
 		);
 	}
 }

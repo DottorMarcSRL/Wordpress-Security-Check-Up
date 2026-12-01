@@ -3,10 +3,10 @@
  * Integrity: core and plugin files against the official wordpress.org
  * checksums, plus PHP and WordPress versions and automatic updates.
  *
- * A modified core file is not a risk: it is a site that has already been
- * compromised. It is the one finding that justifies a phone call.
+ * A modified core file is reported as critical: core files should never be
+ * edited, and a change is often the sign of a compromise.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -51,8 +51,8 @@ class DMSC_Integrity {
 					'core-checksums-unavailable',
 					'integrity',
 					'unknown',
-					__( 'Core integrity not verifiable', 'security-checkup-by-dottor-marc' ),
-					__( 'The official checksums could not be downloaded from wordpress.org (the site may not reach the internet, or this version is not an official release).', 'security-checkup-by-dottor-marc' )
+					__( 'Core integrity not verifiable', 'dottor-marc-security-checkup' ),
+					__( 'The official checksums could not be downloaded from wordpress.org (the site may not reach the internet, or this version is not an official release).', 'dottor-marc-security-checkup' )
 				),
 			);
 		}
@@ -86,9 +86,9 @@ class DMSC_Integrity {
 				'core-modified',
 				'integrity',
 				'critical',
-				__( 'WordPress core files have been modified', 'security-checkup-by-dottor-marc' ),
-				__( 'These files differ from the official release. Core files are never edited by legitimate plugins: this usually means the site has already been compromised.', 'security-checkup-by-dottor-marc' ),
-				__( 'Treat the site as compromised: reinstall WordPress from Dashboard > Updates ("Re-install"), change all passwords and look for the entry point.', 'security-checkup-by-dottor-marc' ),
+				__( 'WordPress core files have been modified', 'dottor-marc-security-checkup' ),
+				__( 'These files differ from the official release. WordPress core files should never be edited: a change is often the sign of a compromise, but it can also come from a manual edit or an incomplete update.', 'dottor-marc-security-checkup' ),
+				__( 'Find out who changed these files and why. If nobody did it on purpose, treat the site as compromised: reinstall WordPress from Dashboard > Updates ("Re-install"), change all passwords and look for the entry point.', 'dottor-marc-security-checkup' ),
 				$modified
 			);
 		}
@@ -109,9 +109,9 @@ class DMSC_Integrity {
 				'core-extra-php',
 				'integrity',
 				'high',
-				__( 'Unknown PHP files inside wp-admin or wp-includes', 'security-checkup-by-dottor-marc' ),
-				__( 'WordPress never puts these files there and no plugin should. Hiding a backdoor among core files is a common technique.', 'security-checkup-by-dottor-marc' ),
-				__( 'Check each file: if you do not know where it comes from, consider the site compromised.', 'security-checkup-by-dottor-marc' ),
+				__( 'Unknown PHP files inside wp-admin or wp-includes', 'dottor-marc-security-checkup' ),
+				__( 'WordPress never puts these files there and no plugin should. Hiding a backdoor among core files is a common technique.', 'dottor-marc-security-checkup' ),
+				__( 'Check each file: if nobody knows where it comes from, investigate it as a possible compromise.', 'dottor-marc-security-checkup' ),
 				array_values( $extra_exec )
 			);
 		}
@@ -130,9 +130,9 @@ class DMSC_Integrity {
 				'root-extra-php',
 				'integrity',
 				'medium',
-				__( 'PHP files in the site root that are not part of WordPress', 'security-checkup-by-dottor-marc' ),
-				__( 'They may be legitimate (hosting tools, verification files) but they are also where uploaded web shells usually end up.', 'security-checkup-by-dottor-marc' ),
-				__( 'Make sure you know what each file is for and remove the ones nobody uses.', 'security-checkup-by-dottor-marc' ),
+				__( 'PHP files in the site root that are not part of WordPress', 'dottor-marc-security-checkup' ),
+				__( 'They may be legitimate (hosting tools, verification files) but they are also where uploaded web shells usually end up.', 'dottor-marc-security-checkup' ),
+				__( 'Make sure you know what each file is for and remove the ones nobody uses.', 'dottor-marc-security-checkup' ),
 				$root_extra
 			);
 		}
@@ -144,7 +144,7 @@ class DMSC_Integrity {
 				'ok',
 				sprintf(
 					/* translators: %s: WordPress version. */
-					__( 'WordPress %s core files match the official release', 'security-checkup-by-dottor-marc' ),
+					__( 'WordPress %s core files match the official release', 'dottor-marc-security-checkup' ),
 					$wp_version
 				)
 			);
@@ -178,11 +178,11 @@ class DMSC_Integrity {
 					'info',
 					sprintf(
 						/* translators: 1: plugin name, 2: version. */
-						__( '%1$s %2$s: integrity not verifiable', 'security-checkup-by-dottor-marc' ),
+						__( '%1$s %2$s: integrity not verifiable', 'dottor-marc-security-checkup' ),
 						$data['Name'],
 						$version
 					),
-					__( 'No official checksums for this plugin and version: it is not hosted on wordpress.org (premium or custom plugin) or this version is not published there.', 'security-checkup-by-dottor-marc' )
+					__( 'No official checksums for this plugin and version: it is not hosted on wordpress.org (premium or custom plugin) or this version is not published there.', 'dottor-marc-security-checkup' )
 				),
 			);
 		}
@@ -210,12 +210,12 @@ class DMSC_Integrity {
 				'critical',
 				sprintf(
 					/* translators: 1: plugin name, 2: version. */
-					__( '%1$s %2$s: files differ from wordpress.org', 'security-checkup-by-dottor-marc' ),
+					__( '%1$s %2$s: files differ from wordpress.org', 'dottor-marc-security-checkup' ),
 					$data['Name'],
 					$version
 				),
-				__( 'These files are not the ones published on wordpress.org for this version. Unless someone edited the plugin on purpose, the site has been compromised.', 'security-checkup-by-dottor-marc' ),
-				__( 'Delete the plugin folder and reinstall it from wordpress.org, then investigate how the files were changed.', 'security-checkup-by-dottor-marc' ),
+				__( 'These files are not the ones published on wordpress.org for this version. A developer may have edited them on purpose; if nobody did, the site may have been compromised.', 'dottor-marc-security-checkup' ),
+				__( 'If the changes were not made on purpose, delete the plugin folder, reinstall it from wordpress.org and investigate how the files were changed.', 'dottor-marc-security-checkup' ),
 				$modified
 			);
 		}
@@ -226,12 +226,12 @@ class DMSC_Integrity {
 				'high',
 				sprintf(
 					/* translators: 1: plugin name, 2: version. */
-					__( '%1$s %2$s: PHP files that are not part of the plugin', 'security-checkup-by-dottor-marc' ),
+					__( '%1$s %2$s: PHP files that are not part of the plugin', 'dottor-marc-security-checkup' ),
 					$data['Name'],
 					$version
 				),
-				__( 'The official package of this version does not contain these files.', 'security-checkup-by-dottor-marc' ),
-				__( 'Check where they come from; reinstalling the plugin from wordpress.org removes them.', 'security-checkup-by-dottor-marc' ),
+				__( 'The official package of this version does not contain these files.', 'dottor-marc-security-checkup' ),
+				__( 'Check where they come from; reinstalling the plugin from wordpress.org removes them.', 'dottor-marc-security-checkup' ),
 				$extra
 			);
 		}
@@ -256,12 +256,12 @@ class DMSC_Integrity {
 				'high',
 				sprintf(
 					/* translators: 1: PHP version, 2: date. */
-					__( 'PHP %1$s no longer receives security fixes (since %2$s)', 'security-checkup-by-dottor-marc' ),
+					__( 'PHP %1$s no longer receives security fixes (since %2$s)', 'dottor-marc-security-checkup' ),
 					PHP_VERSION,
 					date_i18n( get_option( 'date_format' ), strtotime( self::PHP_EOL[ $branch ] ) )
 				),
-				__( 'Vulnerabilities found in this PHP version are not fixed any more.', 'security-checkup-by-dottor-marc' ),
-				__( 'Ask your host to move the site to a supported PHP version, after testing it on a staging copy.', 'security-checkup-by-dottor-marc' )
+				__( 'Vulnerabilities found in this PHP version are not fixed any more.', 'dottor-marc-security-checkup' ),
+				__( 'Ask your host to move the site to a supported PHP version, after testing it on a staging copy.', 'dottor-marc-security-checkup' )
 			);
 		} elseif ( isset( self::PHP_EOL[ $branch ] ) && strtotime( self::PHP_EOL[ $branch ] ) < time() + 180 * DAY_IN_SECONDS ) {
 			$findings[] = DMSC_Report::finding(
@@ -270,12 +270,12 @@ class DMSC_Integrity {
 				'low',
 				sprintf(
 					/* translators: 1: PHP version, 2: date. */
-					__( 'PHP %1$s stops receiving security fixes on %2$s', 'security-checkup-by-dottor-marc' ),
+					__( 'PHP %1$s stops receiving security fixes on %2$s', 'dottor-marc-security-checkup' ),
 					PHP_VERSION,
 					date_i18n( get_option( 'date_format' ), strtotime( self::PHP_EOL[ $branch ] ) )
 				),
 				'',
-				__( 'Plan the upgrade with your host.', 'security-checkup-by-dottor-marc' )
+				__( 'Plan the upgrade with your host.', 'dottor-marc-security-checkup' )
 			);
 		}
 
@@ -288,19 +288,19 @@ class DMSC_Integrity {
 				version_compare( self::branch( $wp_version ), self::branch( $inv['wordpress']['update'] ), '<' ) ? 'medium' : 'high',
 				sprintf(
 					/* translators: 1: installed version, 2: latest version. */
-					__( 'WordPress %1$s is not the latest version (%2$s)', 'security-checkup-by-dottor-marc' ),
+					__( 'WordPress %1$s is not the latest version (%2$s)', 'dottor-marc-security-checkup' ),
 					$wp_version,
 					$inv['wordpress']['update']
 				),
-				__( 'Minor releases (for example 6.5.1 to 6.5.2) are mostly security fixes and should be installed as soon as they come out.', 'security-checkup-by-dottor-marc' ),
-				__( 'Update from Dashboard > Updates.', 'security-checkup-by-dottor-marc' )
+				__( 'Minor releases (for example 6.5.1 to 6.5.2) are mostly security fixes and should be installed as soon as they come out.', 'dottor-marc-security-checkup' ),
+				__( 'Update from Dashboard > Updates.', 'dottor-marc-security-checkup' )
 			);
 		}
 
 		$outdated = array();
 		foreach ( $inv['plugins'] as $p ) {
 			if ( $p['update'] ) {
-				$outdated[] = sprintf( '%s %s → %s%s', $p['name'], $p['version'], $p['update'], $p['active'] ? '' : ' (' . __( 'inactive', 'security-checkup-by-dottor-marc' ) . ')' );
+				$outdated[] = sprintf( '%s %s → %s%s', $p['name'], $p['version'], $p['update'], $p['active'] ? '' : ' (' . __( 'inactive', 'dottor-marc-security-checkup' ) . ')' );
 			}
 		}
 		foreach ( $inv['themes'] as $t ) {
@@ -313,9 +313,9 @@ class DMSC_Integrity {
 				'components-outdated',
 				'integrity',
 				'medium',
-				__( 'Plugins or themes with an update available', 'security-checkup-by-dottor-marc' ),
-				__( 'Most attacks on WordPress sites use vulnerabilities in plugins that have already been fixed. Inactive plugins count too: their files are still reachable.', 'security-checkup-by-dottor-marc' ),
-				__( 'Update them, and delete the inactive ones you do not use.', 'security-checkup-by-dottor-marc' ),
+				__( 'Plugins or themes with an update available', 'dottor-marc-security-checkup' ),
+				__( 'Most attacks on WordPress sites use vulnerabilities in plugins that have already been fixed. Inactive plugins count too: their files are still reachable.', 'dottor-marc-security-checkup' ),
+				__( 'Update them, and delete the inactive ones you do not use.', 'dottor-marc-security-checkup' ),
 				$outdated
 			);
 		}
@@ -326,18 +326,18 @@ class DMSC_Integrity {
 				'autoupdate-disabled',
 				'integrity',
 				'medium',
-				__( 'Automatic updates are disabled, security releases included', 'security-checkup-by-dottor-marc' ),
-				__( 'AUTOMATIC_UPDATER_DISABLED or DISALLOW_FILE_MODS stop even the minor security releases of WordPress.', 'security-checkup-by-dottor-marc' ),
-				__( 'Re-enable them unless updates are managed by your host or by a deployment process.', 'security-checkup-by-dottor-marc' )
+				__( 'Automatic updates are disabled, security releases included', 'dottor-marc-security-checkup' ),
+				__( 'AUTOMATIC_UPDATER_DISABLED or DISALLOW_FILE_MODS stop even the minor security releases of WordPress.', 'dottor-marc-security-checkup' ),
+				__( 'Re-enable them unless updates are managed by your host or by a deployment process.', 'dottor-marc-security-checkup' )
 			);
 		} elseif ( defined( 'WP_AUTO_UPDATE_CORE' ) && false === WP_AUTO_UPDATE_CORE ) {
 			$findings[] = DMSC_Report::finding(
 				'autoupdate-core-disabled',
 				'integrity',
 				'medium',
-				__( 'Automatic WordPress security releases are disabled', 'security-checkup-by-dottor-marc' ),
-				__( 'WP_AUTO_UPDATE_CORE is false in wp-config.php.', 'security-checkup-by-dottor-marc' ),
-				__( "Set it to 'minor' at least.", 'security-checkup-by-dottor-marc' )
+				__( 'Automatic WordPress security releases are disabled', 'dottor-marc-security-checkup' ),
+				__( 'WP_AUTO_UPDATE_CORE is false in wp-config.php.', 'dottor-marc-security-checkup' ),
+				__( "Set it to 'minor' at least.", 'dottor-marc-security-checkup' )
 			);
 		}
 
@@ -349,7 +349,7 @@ class DMSC_Integrity {
 			'info',
 			sprintf(
 				/* translators: 1: plugins with automatic updates, 2: total plugins. */
-				__( 'Automatic updates enabled for %1$d of %2$d plugins', 'security-checkup-by-dottor-marc' ),
+				__( 'Automatic updates enabled for %1$d of %2$d plugins', 'dottor-marc-security-checkup' ),
 				count( array_intersect( $auto, wp_list_pluck( $inv['plugins'], 'file' ) ) ),
 				$total
 			)

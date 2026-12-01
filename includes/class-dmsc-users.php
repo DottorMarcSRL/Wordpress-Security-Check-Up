@@ -8,7 +8,7 @@
  * 115 capabilities. They also write capabilities straight into a user's meta,
  * where changing the user's role does not remove them.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -99,7 +99,7 @@ class DMSC_Users {
 				$severity,
 				sprintf(
 					/* translators: 1: role name, 2: number of capabilities added, 3: number of default capabilities. */
-					_n( 'Role "%1$s" has %2$d capability WordPress does not give it (default: %3$d)', 'Role "%1$s" has %2$d capabilities WordPress does not give it (default: %3$d)', count( $added ), 'security-checkup-by-dottor-marc' ),
+					_n( 'Role "%1$s" has %2$d capability WordPress does not give it (default: %3$d)', 'Role "%1$s" has %2$d capabilities WordPress does not give it (default: %3$d)', count( $added ), 'dottor-marc-security-checkup' ),
 					translate_user_role( $roles[ $role ]['name'] ),
 					count( $added ),
 					count( $caps )
@@ -107,11 +107,11 @@ class DMSC_Users {
 				$dangerous
 					? sprintf(
 						/* translators: %s: list of capabilities. */
-						__( 'Among them, capabilities that give control of the site: %s.', 'security-checkup-by-dottor-marc' ),
+						__( 'Among them, capabilities that give control of the site: %s.', 'dottor-marc-security-checkup' ),
 						implode( ', ', $dangerous )
 					)
-					: __( 'Plugins add capabilities when activated and do not remove them when deactivated: they stay with every user of this role.', 'security-checkup-by-dottor-marc' ),
-				__( 'Remove the capabilities that belong to plugins you no longer use, with a role editor plugin or WP-CLI (wp cap remove).', 'security-checkup-by-dottor-marc' ),
+					: __( 'Plugins add capabilities when activated and do not remove them when deactivated: they stay with every user of this role.', 'dottor-marc-security-checkup' ),
+				__( 'Remove the capabilities that belong to plugins you no longer use, with a role editor plugin or WP-CLI (wp cap remove).', 'dottor-marc-security-checkup' ),
 				$added
 			);
 		}
@@ -128,7 +128,7 @@ class DMSC_Users {
 			$users = isset( $counts['avail_roles'][ $role ] ) ? (int) $counts['avail_roles'][ $role ] : 0;
 			$line  = sprintf(
 				/* translators: 1: role slug, 2: number of capabilities, 3: number of users. */
-				__( '%1$s: %2$d capabilities, %3$d users', 'security-checkup-by-dottor-marc' ),
+				__( '%1$s: %2$d capabilities, %3$d users', 'dottor-marc-security-checkup' ),
 				$role,
 				count( $caps ),
 				$users
@@ -145,9 +145,9 @@ class DMSC_Users {
 				'roles-extra-dangerous',
 				'users',
 				'medium',
-				__( 'Non-standard roles with capabilities that control the site', 'security-checkup-by-dottor-marc' ),
-				__( 'These roles were added by plugins, possibly removed long ago, and can manage plugins, users or settings.', 'security-checkup-by-dottor-marc' ),
-				__( 'Delete the roles of plugins you no longer use, after moving their users to a standard role.', 'security-checkup-by-dottor-marc' ),
+				__( 'Non-standard roles with capabilities that control the site', 'dottor-marc-security-checkup' ),
+				__( 'These roles were added by plugins, possibly removed long ago, and can manage plugins, users or settings.', 'dottor-marc-security-checkup' ),
+				__( 'Delete the roles of plugins you no longer use, after moving their users to a standard role.', 'dottor-marc-security-checkup' ),
 				$risky
 			);
 		}
@@ -156,8 +156,8 @@ class DMSC_Users {
 				'roles-extra',
 				'users',
 				'low',
-				__( 'Roles that are not part of WordPress', 'security-checkup-by-dottor-marc' ),
-				__( 'Usually left behind by plugins. A role with no users and no plugin is just clutter; one with users keeps granting what it grants.', 'security-checkup-by-dottor-marc' ),
+				__( 'Roles that are not part of WordPress', 'dottor-marc-security-checkup' ),
+				__( 'Usually left behind by plugins. A role with no users and no plugin is just clutter; one with users keeps granting what it grants.', 'dottor-marc-security-checkup' ),
 				'',
 				$extra
 			);
@@ -190,7 +190,7 @@ class DMSC_Users {
 			}
 			$per_user[] = sprintf(
 				/* translators: 1: user login, 2: number of capabilities, 3: roles. */
-				__( '%1$s: %2$d capabilities of its own (roles: %3$s)', 'security-checkup-by-dottor-marc' ),
+				__( '%1$s: %2$d capabilities of its own (roles: %3$s)', 'dottor-marc-security-checkup' ),
 				$u->user_login,
 				count( $direct ),
 				$user->roles ? implode( ', ', $user->roles ) : '—'
@@ -201,9 +201,9 @@ class DMSC_Users {
 				'user-direct-caps',
 				'users',
 				$severe ? 'high' : 'medium',
-				__( 'Users with capabilities of their own, outside their role', 'security-checkup-by-dottor-marc' ),
-				__( 'Plugins sometimes write capabilities straight into a user. They are not visible in the user screen and survive a change of role: a demoted user keeps them.', 'security-checkup-by-dottor-marc' ),
-				__( 'Remove them with WP-CLI (wp user remove-cap) or a role editor plugin.', 'security-checkup-by-dottor-marc' ),
+				__( 'Users with capabilities of their own, outside their role', 'dottor-marc-security-checkup' ),
+				__( 'Plugins sometimes write capabilities straight into a user. They are not visible in the user screen and survive a change of role: a demoted user keeps them.', 'dottor-marc-security-checkup' ),
+				__( 'Remove them with WP-CLI (wp user remove-cap) or a role editor plugin.', 'dottor-marc-security-checkup' ),
 				$per_user
 			);
 		}
@@ -231,9 +231,9 @@ class DMSC_Users {
 				'admins-recent',
 				'users',
 				'medium',
-				__( 'Administrators created in the last 30 days', 'security-checkup-by-dottor-marc' ),
-				__( 'Creating an administrator is the first thing an attacker does after getting in.', 'security-checkup-by-dottor-marc' ),
-				__( 'Make sure you know who each of them is.', 'security-checkup-by-dottor-marc' ),
+				__( 'Administrators created in the last 30 days', 'dottor-marc-security-checkup' ),
+				__( 'Creating an administrator is the first thing an attacker does after getting in.', 'dottor-marc-security-checkup' ),
+				__( 'Make sure you know who each of them is.', 'dottor-marc-security-checkup' ),
 				$recent
 			);
 		}
@@ -242,9 +242,9 @@ class DMSC_Users {
 				'admin-username',
 				'users',
 				'medium',
-				__( 'An administrator is called "admin"', 'security-checkup-by-dottor-marc' ),
-				__( 'It is the first username every brute-force attack tries: half of the login is already guessed.', 'security-checkup-by-dottor-marc' ),
-				__( 'Create a new administrator with a different name, move the content to it and delete "admin".', 'security-checkup-by-dottor-marc' )
+				__( 'An administrator is called "admin"', 'dottor-marc-security-checkup' ),
+				__( 'It is the first username every brute-force attack tries: half of the login is already guessed.', 'dottor-marc-security-checkup' ),
+				__( 'Create a new administrator with a different name, move the content to it and delete "admin".', 'dottor-marc-security-checkup' )
 			);
 		}
 		$findings[] = DMSC_Report::finding(
@@ -253,10 +253,10 @@ class DMSC_Users {
 			count( $admins ) > 3 ? 'low' : 'info',
 			sprintf(
 				/* translators: %d: number of administrators. */
-				_n( '%d administrator', '%d administrators', count( $admins ), 'security-checkup-by-dottor-marc' ),
+				_n( '%d administrator', '%d administrators', count( $admins ), 'dottor-marc-security-checkup' ),
 				count( $admins )
 			),
-			count( $admins ) > 3 ? __( 'Every administrator account is a way in. Give the role only to who really needs it.', 'security-checkup-by-dottor-marc' ) : '',
+			count( $admins ) > 3 ? __( 'Every administrator account is a way in. Give the role only to who really needs it.', 'dottor-marc-security-checkup' ) : '',
 			'',
 			wp_list_pluck( $admins, 'user_login' )
 		);
@@ -267,9 +267,9 @@ class DMSC_Users {
 				'no-2fa',
 				'users',
 				'medium',
-				__( 'No two-factor authentication plugin found', 'security-checkup-by-dottor-marc' ),
-				__( 'With a password only, a leaked or guessed password is enough to take the site. (If 2FA is enforced elsewhere, for example by your host, ignore this.)', 'security-checkup-by-dottor-marc' ),
-				__( 'Install a two-factor plugin and require it at least for administrators.', 'security-checkup-by-dottor-marc' )
+				__( 'No two-factor authentication plugin found', 'dottor-marc-security-checkup' ),
+				__( 'With a password only, a leaked or guessed password is enough to take the site. (If 2FA is enforced elsewhere, for example by your host, ignore this.)', 'dottor-marc-security-checkup' ),
+				__( 'Install a two-factor plugin and require it at least for administrators.', 'dottor-marc-security-checkup' )
 			);
 		}
 

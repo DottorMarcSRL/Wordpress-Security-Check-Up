@@ -1,4 +1,4 @@
-/* Security Checkup by Dottor Marc: runs the checkup one step per request. */
+/* Dottor Marc Security Checkup: runs the checkup one step per request. */
 ( function () {
 	'use strict';
 

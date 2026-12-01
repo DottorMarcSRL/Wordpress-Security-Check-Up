@@ -2,7 +2,7 @@
 /**
  * Findings and the stored report.
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -49,7 +49,7 @@ class DMSC_Report {
 			$items   = array_slice( $items, 0, self::MAX_ITEMS );
 			$items[] = sprintf(
 				/* translators: %d: number of further items not listed. */
-				__( '…and %d more', 'security-checkup-by-dottor-marc' ),
+				__( '…and %d more', 'dottor-marc-security-checkup' ),
 				$total - self::MAX_ITEMS
 			);
 		}
@@ -72,10 +72,10 @@ class DMSC_Report {
 	 */
 	public static function sections() {
 		return array(
-			'integrity' => __( 'Integrity and updates', 'security-checkup-by-dottor-marc' ),
-			'users'     => __( 'Who can do what', 'security-checkup-by-dottor-marc' ),
-			'auth'      => __( 'Authentication surface', 'security-checkup-by-dottor-marc' ),
-			'files'     => __( 'Files that should not be served', 'security-checkup-by-dottor-marc' ),
+			'integrity' => __( 'Integrity and updates', 'dottor-marc-security-checkup' ),
+			'users'     => __( 'Who can do what', 'dottor-marc-security-checkup' ),
+			'auth'      => __( 'Authentication surface', 'dottor-marc-security-checkup' ),
+			'files'     => __( 'Files that should not be served', 'dottor-marc-security-checkup' ),
 		);
 	}
 
@@ -86,13 +86,13 @@ class DMSC_Report {
 	 */
 	public static function severity_labels() {
 		return array(
-			'critical' => __( 'Critical', 'security-checkup-by-dottor-marc' ),
-			'high'     => __( 'High', 'security-checkup-by-dottor-marc' ),
-			'medium'   => __( 'Medium', 'security-checkup-by-dottor-marc' ),
-			'low'      => __( 'Low', 'security-checkup-by-dottor-marc' ),
-			'info'     => __( 'Info', 'security-checkup-by-dottor-marc' ),
-			'unknown'  => __( 'Not verifiable', 'security-checkup-by-dottor-marc' ),
-			'ok'       => __( 'OK', 'security-checkup-by-dottor-marc' ),
+			'critical' => __( 'Critical', 'dottor-marc-security-checkup' ),
+			'high'     => __( 'High', 'dottor-marc-security-checkup' ),
+			'medium'   => __( 'Medium', 'dottor-marc-security-checkup' ),
+			'low'      => __( 'Low', 'dottor-marc-security-checkup' ),
+			'info'     => __( 'Info', 'dottor-marc-security-checkup' ),
+			'unknown'  => __( 'Not verifiable', 'dottor-marc-security-checkup' ),
+			'ok'       => __( 'OK', 'dottor-marc-security-checkup' ),
 		);
 	}
 

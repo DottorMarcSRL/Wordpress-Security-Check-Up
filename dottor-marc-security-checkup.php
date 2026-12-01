@@ -1,24 +1,24 @@
 <?php
 /**
- * Plugin Name:       Security Checkup by Dottor Marc
+ * Plugin Name:       Dottor Marc Security Checkup
  * Plugin URI:        https://dottorbox.it/
  * Description:       Finds the main security risks of this WordPress site: modified core and plugin files, risky users and roles, authentication weak spots and files that should not be served.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Dottor Marc
  * Author URI:        https://www.dottormarc.it/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       security-checkup-by-dottor-marc
+ * Text Domain:       dottor-marc-security-checkup
  * Domain Path:       /languages
  *
- * @package SecurityCheckupByDottorMarc
+ * @package DottorMarcSecurityCheckup
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DMSC_VERSION', '1.0.2' );
+define( 'DMSC_VERSION', '1.0.3' );
 define( 'DMSC_FILE', __FILE__ );
 define( 'DMSC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DMSC_URL', plugin_dir_url( __FILE__ ) );
